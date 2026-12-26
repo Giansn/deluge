@@ -206,7 +206,7 @@ def main():
         emu.uc.mem_write(ring, data)
 
         # (2) Settings > Tuning > Scan
-        rig.action("settings", sym["_ZN11SoundEditor5setupEP4ClipPK8MenuIteml"], editor, 0, sym["settingsRootMenu"], 0)
+        rig.sound_editor_setup(0, sym["settingsRootMenu"])
         rig.action("settings open", sym["_Z6openUIP2UI"], editor)
         tm(0.2, "settings open")
         ok = turn_to(sym["settingsRootMenu"], sym["tuningSubmenu"])
@@ -333,7 +333,7 @@ def main():
 
         # (6b) the Scan view again, Settings over it (SHIFT + select), then SONG: v1.3 leaves the menu straight to Song
         # view (changeRootUI()), and the analysis must stop and be freed there too
-        rig.action("settings", sym["_ZN11SoundEditor5setupEP4ClipPK8MenuIteml"], editor, 0, sym["settingsRootMenu"], 0)
+        rig.sound_editor_setup(0, sym["settingsRootMenu"])
         rig.action("settings open", sym["_Z6openUIP2UI"], editor)
         tm(0.2, "settings open")
         turn_to(sym["settingsRootMenu"], sym["tuningSubmenu"])

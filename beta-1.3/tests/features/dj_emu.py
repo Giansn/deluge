@@ -256,7 +256,7 @@ def main():
         o_cur, o_bpm = su.gdb_ints(emu, ["print (int)&settingsRootMenu.current_item_ - (int)&settingsRootMenu",
                                          "print (int)&AudioEngine::scan->bpm_ - (int)AudioEngine::scan"])
         rig.ui_names[sym["scanView"]] = "scanView"
-        rig.action("settings", sym["_ZN11SoundEditor5setupEP4ClipPK8MenuIteml"], editor, 0, sym["settingsRootMenu"], 0)
+        rig.sound_editor_setup(0, sym["settingsRootMenu"])
         rig.action("settings open", sym["_Z6openUIP2UI"], editor)
         tm(0.2, "settings")
 

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 12 Nov 2026 08:56:41 +0000
-Subject: [PATCH 03/36] No freeze when external RAM runs out, on a stale sample
+Subject: [PATCH 03/30] No freeze when external RAM runs out, on a stale sample
  cluster, or on an OLED handshake hiccup
 
 - operator new and deluge::vector's allocator used only allocExternal(), with no fallback to the
@@ -27,10 +27,10 @@ called from oledRoutine(); the three beta-only freezes and the always-on "invali
  5 files changed, 58 insertions(+), 22 deletions(-)
 
 diff --git a/src/RZA1/oled/oled_low_level.c b/src/RZA1/oled/oled_low_level.c
-index bd22a620a..e3b224f6a 100644
+index fbdcc7ec0..54f61d76b 100644
 --- a/src/RZA1/oled/oled_low_level.c
 +++ b/src/RZA1/oled/oled_low_level.c
-@@ -215,15 +215,28 @@ void oledRoutine()
+@@ -240,15 +240,28 @@ void oledRoutine()
      }
  }
  
@@ -63,7 +63,7 @@ index bd22a620a..e3b224f6a 100644
      RSPI(SPI_CHANNEL_OLED_MAIN).SPDCR       = 0x20u;              // 8-bit
      RSPI(SPI_CHANNEL_OLED_MAIN).SPCMD0      = 0b0000011100000010; // 8-bit
      RSPI(SPI_CHANNEL_OLED_MAIN).SPBFCR.BYTE = 0b01100000;         // 0b00100000;
-@@ -276,13 +289,9 @@ bool sendPriorityCVIfPending()
+@@ -304,13 +317,9 @@ bool sendPriorityCVIfPending()
  
  void initiateSelectingOled()
  {
@@ -80,7 +80,7 @@ index bd22a620a..e3b224f6a 100644
      oledPendingMessageToSend      = OLED_MESSAGE_SELECT;
      oled_waiting_for_pic_tx_drain = true;
  
-@@ -298,12 +307,12 @@ void sendSPITransferFromQueue()
+@@ -326,12 +335,12 @@ void sendSPITransferFromQueue()
      {
          return;
      }
@@ -190,3 +190,6 @@ index ca6eac6f1..cf271dbe5 100644
  		if (cluster && cluster->numReasonsToBeLoaded < 0) {
  			FREEZE_WITH_ERROR("i028"); // bnhrsch got this!!
  		}
+-- 
+2.43.0
+

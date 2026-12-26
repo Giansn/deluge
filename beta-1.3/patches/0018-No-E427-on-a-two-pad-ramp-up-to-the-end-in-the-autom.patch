@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 2 Oct 2026 01:08:59 +0000
-Subject: [PATCH 18/36] No E427 on a two-pad ramp up to the end in the
+Subject: [PATCH 16/30] No E427 on a two-pad ramp up to the end in the
  automation editor
 
 handleAutomationMultiPadPress() gives the first and the last pad of a ramp "the rest of the pad" after
@@ -16,10 +16,10 @@ A pad with nothing left after its edge node is now skipped.
  1 file changed, 8 insertions(+), 1 deletion(-)
 
 diff --git a/src/deluge/gui/views/automation/editor_layout/mod_controllable.cpp b/src/deluge/gui/views/automation/editor_layout/mod_controllable.cpp
-index fd9a8ad17..6371138ac 100644
+index a7d2402c4..682d59b0f 100644
 --- a/src/deluge/gui/views/automation/editor_layout/mod_controllable.cpp
 +++ b/src/deluge/gui/views/automation/editor_layout/mod_controllable.cpp
-@@ -1254,7 +1254,7 @@ void AutomationEditorLayoutModControllable::handleAutomationMultiPadPress(
+@@ -1255,7 +1255,7 @@ void AutomationEditorLayoutModControllable::handleAutomationMultiPadPress(
  		for (int32_t x = firstPadX; x <= secondPadX; x++) {
  
  			int32_t newKnobPos = 0;
@@ -28,7 +28,7 @@ index fd9a8ad17..6371138ac 100644
  
  			// we've already set the value for the very first node corresponding to the first pad above
  			// now we will set the value for the remaining nodes within the first pad
-@@ -1276,6 +1276,13 @@ void AutomationEditorLayoutModControllable::handleAutomationMultiPadPress(
+@@ -1277,6 +1277,13 @@ void AutomationEditorLayoutModControllable::handleAutomationMultiPadPress(
  				squareWidth = getSquareWidth(x, effectiveLength, xScroll, xZoom);
  			}
  
@@ -42,3 +42,6 @@ index fd9a8ad17..6371138ac 100644
  			// linear interpolation formula to calculate the value of the pads
  			// f(x) = A + (x - Ax) * ((B - A) / (Bx - Ax))
  			float newKnobPosFloat = std::round(firstPadValueFloat
+-- 
+2.43.0
+

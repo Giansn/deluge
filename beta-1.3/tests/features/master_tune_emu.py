@@ -293,7 +293,7 @@ def main():
             "print (int)&settingsRootMenu.current_item_ - (int)&settingsRootMenu",
             "print (int)&soundEditor.menuItemNavigationRecord - (int)&soundEditor",
             "print (int)&soundEditor.navigationDepth - (int)&soundEditor"])
-        rig.action("settings", sym["_ZN11SoundEditor5setupEP4ClipPK8MenuIteml"], editor, 0, root, 0)
+        rig.sound_editor_setup(0, root)
         rig.action("settings open", sym["_Z6openUIP2UI"], editor)
         rig.tm(0.1, "settings open")
         turns = 0

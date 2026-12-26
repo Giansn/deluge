@@ -1,4 +1,4 @@
-From ce011a94246b786dae707f61680f9a26a46f554c Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Tue, 17 Nov 2026 10:09:54 +0000
 Subject: [PATCH] Master tune from mastertune: A4 at 415.3 to 466.2 Hz for
@@ -82,10 +82,10 @@ index 4311308d9..cffde71b4 100644
  	addRepeatingTask([]() { cpu_stats::routine(); }, p++, 0.05, 0.05, 0.1, "cpu monitor", RESOURCE_NONE);
  	// and the community settings file written after its shortcut (LEARN + tempo encoder press) changed the mode
 diff --git a/src/deluge/gui/l10n/english.json b/src/deluge/gui/l10n/english.json
-index f817c0d9b..d077176d1 100644
+index 9cec7222c..8bd6e49c0 100644
 --- a/src/deluge/gui/l10n/english.json
 +++ b/src/deluge/gui/l10n/english.json
-@@ -1019,6 +1019,8 @@
+@@ -1022,6 +1022,8 @@
      "STRING_FOR_ROLL": "Roll",
      "STRING_FOR_BALL": "Ball",
      "STRING_FOR_CPU_MONITOR": "CPU Monitor",
@@ -96,10 +96,10 @@ index f817c0d9b..d077176d1 100644
    }
  }
 diff --git a/src/deluge/gui/l10n/g_english.cpp b/src/deluge/gui/l10n/g_english.cpp
-index 073009dd9..d2b1945fa 100644
+index c8a3ca9a7..a20c02851 100644
 --- a/src/deluge/gui/l10n/g_english.cpp
 +++ b/src/deluge/gui/l10n/g_english.cpp
-@@ -1033,6 +1033,8 @@ PLACE_SDRAM_DATA Language english{
+@@ -1036,6 +1036,8 @@ PLACE_SDRAM_DATA Language english{
          {STRING_FOR_BALL, "Ball"},
          {STRING_FOR_CPU_MONITOR, "CPU Monitor"},
          {STRING_FOR_CPU_ALERTS, "Alerts"},
@@ -109,10 +109,10 @@ index 073009dd9..d2b1945fa 100644
  };
  } // namespace deluge::l10n::built_in
 diff --git a/src/deluge/gui/l10n/g_seven_segment.cpp b/src/deluge/gui/l10n/g_seven_segment.cpp
-index cbacd4695..1cecbf3e4 100644
+index aca07f070..142364dcc 100644
 --- a/src/deluge/gui/l10n/g_seven_segment.cpp
 +++ b/src/deluge/gui/l10n/g_seven_segment.cpp
-@@ -578,6 +578,8 @@ PLACE_SDRAM_DATA Language seven_segment{
+@@ -581,6 +581,8 @@ PLACE_SDRAM_DATA Language seven_segment{
          {STRING_FOR_BALL, "BALL"},
          {STRING_FOR_CPU_MONITOR, "CPU"},
          {STRING_FOR_CPU_ALERTS, "ALRT"},
@@ -122,10 +122,10 @@ index cbacd4695..1cecbf3e4 100644
      &built_in::english,
  };
 diff --git a/src/deluge/gui/l10n/seven_segment.json b/src/deluge/gui/l10n/seven_segment.json
-index 9d9052b78..b33cb9445 100644
+index de820bccf..2542d0241 100644
 --- a/src/deluge/gui/l10n/seven_segment.json
 +++ b/src/deluge/gui/l10n/seven_segment.json
-@@ -621,6 +621,8 @@
+@@ -624,6 +624,8 @@
          "STRING_FOR_ROLL": "ROLL",
          "STRING_FOR_BALL": "BALL",
          "STRING_FOR_CPU_MONITOR": "CPU",
@@ -136,10 +136,10 @@ index 9d9052b78..b33cb9445 100644
      }
  }
 diff --git a/src/deluge/gui/l10n/strings.h b/src/deluge/gui/l10n/strings.h
-index 44fe73e2e..5c7c856a4 100644
+index 274287551..d3386ee60 100644
 --- a/src/deluge/gui/l10n/strings.h
 +++ b/src/deluge/gui/l10n/strings.h
-@@ -1167,6 +1167,8 @@ enum class String : size_t {
+@@ -1170,6 +1170,8 @@ enum class String : size_t {
  	// mastertune: CPU monitor
  	STRING_FOR_CPU_MONITOR,
  	STRING_FOR_CPU_ALERTS,
@@ -192,7 +192,7 @@ index 000000000..170f38020
 +
 +} // namespace deluge::gui::menu_item
 diff --git a/src/deluge/gui/ui/browser/sample_browser.cpp b/src/deluge/gui/ui/browser/sample_browser.cpp
-index 6469ff215..5b097ab84 100644
+index 9b7964993..a132f8aa0 100644
 --- a/src/deluge/gui/ui/browser/sample_browser.cpp
 +++ b/src/deluge/gui/ui/browser/sample_browser.cpp
 @@ -58,6 +58,7 @@
@@ -203,7 +203,7 @@ index 6469ff215..5b097ab84 100644
  #include "modulation/automation/auto_param.h"
  #include "modulation/params/param_manager.h"
  #include "modulation/params/param_set.h"
-@@ -1658,13 +1659,19 @@ removeReasonsFromSamplesAndGetOut:
+@@ -1673,13 +1674,19 @@ removeReasonsFromSamplesAndGetOut:
  
  			prevNote += 1;
  
@@ -225,7 +225,7 @@ index 6469ff215..5b097ab84 100644
  			}
  
  			float maxFreqHz;
-@@ -1672,7 +1679,7 @@ removeReasonsFromSamplesAndGetOut:
+@@ -1687,7 +1694,7 @@ removeReasonsFromSamplesAndGetOut:
  				maxFreqHz = 10000;
  			}
  			else {
@@ -235,7 +235,7 @@ index 6469ff215..5b097ab84 100644
  
  			// If maxFreqHz is too low, it's likely no use to us, and the whole mission's probably messed up, so just
 diff --git a/src/deluge/gui/ui/menus.cpp b/src/deluge/gui/ui/menus.cpp
-index 27c663eda..f600a5e7c 100644
+index 1a5ecf20d..f0424cc00 100644
 --- a/src/deluge/gui/ui/menus.cpp
 +++ b/src/deluge/gui/ui/menus.cpp
 @@ -96,6 +96,7 @@
@@ -246,7 +246,7 @@ index 27c663eda..f600a5e7c 100644
  #include "gui/menu_item/menu_item.h"
  #include "gui/menu_item/midi/after_touch_to_mono.h"
  #include "gui/menu_item/midi/bank.h"
-@@ -1930,6 +1931,15 @@ PLACE_SDRAM_BSS menu_item::Submenu soundEditorRootMenuKitGlobalFX{
+@@ -1933,6 +1934,15 @@ PLACE_SDRAM_BSS menu_item::Submenu soundEditorRootMenuKitGlobalFX{
  // SysEx over USB; or only the warnings (Alerts)
  PLACE_SDRAM_BSS CpuMonitorMode cpuMonitorMenu{STRING_FOR_CPU_MONITOR, STRING_FOR_CPU_MONITOR};
  
@@ -262,7 +262,7 @@ index 27c663eda..f600a5e7c 100644
  // Root Menu
  PLACE_SDRAM_BSS Submenu settingsRootMenu{
      STRING_FOR_SETTINGS,
-@@ -1939,6 +1949,7 @@ PLACE_SDRAM_BSS Submenu settingsRootMenu{
+@@ -1942,6 +1952,7 @@ PLACE_SDRAM_BSS Submenu settingsRootMenu{
          &gateSelectionMenu,
          &triggerClockMenu,
          &midiMenu,
@@ -271,7 +271,7 @@ index 27c663eda..f600a5e7c 100644
          &padsSubmenu,
          &sampleBrowserPreviewModeMenu,
 diff --git a/src/deluge/model/clip/audio_clip.cpp b/src/deluge/model/clip/audio_clip.cpp
-index bd4ea47ca..d5dac9ea0 100644
+index f6bf1ff0b..a5fed6bf6 100644
 --- a/src/deluge/model/clip/audio_clip.cpp
 +++ b/src/deluge/model/clip/audio_clip.cpp
 @@ -30,6 +30,7 @@
@@ -282,7 +282,7 @@ index bd4ea47ca..d5dac9ea0 100644
  #include "model/voice/voice_sample.h"
  #include "modulation/params/param_set.h"
  #include "playback/mode/arrangement.h"
-@@ -591,6 +592,11 @@ void AudioClip::render(ModelStackWithTimelineCounter* modelStack, std::span<q31_
+@@ -599,6 +600,11 @@ void AudioClip::render(ModelStackWithTimelineCounter* modelStack, std::span<q31_
  		phaseIncrement = (newPhaseIncrement > 2147483647) ? 2147483647 : newPhaseIncrement;
  	}
  
@@ -294,7 +294,7 @@ index bd4ea47ca..d5dac9ea0 100644
  	uint32_t sampleLengthInSamples = sampleHolder.getDurationInSamples(true); // In the sample rate of the file!
  	uint32_t clipLengthInSamples =
  	    (playbackHandler.getTimePerInternalTickBig() * loopLength) >> 32; // We haven't rounded... should we?
-@@ -649,7 +655,7 @@ justDontTimeStretch:
+@@ -657,7 +663,7 @@ justDontTimeStretch:
  
  		// If no prior pitch adjustment, we play back 100% natively, with no pitch shifting / time stretching. Just with
  		// pitch / speed changed like speeding/slowing a record
@@ -324,7 +324,7 @@ index cf63bfc42..94905733d 100644
  }
  
 diff --git a/src/deluge/model/instrument/midi_instrument.cpp b/src/deluge/model/instrument/midi_instrument.cpp
-index 647050d01..a75b981f4 100644
+index 169067638..456cc6cc4 100644
 --- a/src/deluge/model/instrument/midi_instrument.cpp
 +++ b/src/deluge/model/instrument/midi_instrument.cpp
 @@ -28,6 +28,7 @@
@@ -335,7 +335,7 @@ index 647050d01..a75b981f4 100644
  #include "modulation/arpeggiator.h"
  #include "modulation/midi/midi_param.h"
  #include "modulation/midi/midi_param_collection.h"
-@@ -1017,6 +1018,7 @@ void MIDIInstrument::noteOnPostArp(int32_t noteCodePostArp, ArpNote* arpNote, in
+@@ -1025,6 +1026,7 @@ void MIDIInstrument::noteOnPostArp(int32_t noteCodePostArp, ArpNote* arpNote, in
  		sendNoteToInternal(true, noteCodePostArp, arpNote->velocity, outputMemberChannel);
  	}
  	else {

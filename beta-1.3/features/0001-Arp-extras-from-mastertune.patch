@@ -51,10 +51,10 @@ songs move between mastertune 1.2.1 and this build; stock v1.3 ignores them.
  create mode 100644 src/deluge/gui/menu_item/arpeggiator/ratchet_notes.h
 
 diff --git a/src/deluge/gui/l10n/english.json b/src/deluge/gui/l10n/english.json
-index 683a26648..cbaab814b 100644
+index 9e8d23d5e..506af22e8 100644
 --- a/src/deluge/gui/l10n/english.json
 +++ b/src/deluge/gui/l10n/english.json
-@@ -1000,6 +1000,23 @@
+@@ -1003,6 +1003,23 @@
      "STRING_FOR_FAVOURITES_EMPTY": "Empty",
      "STRING_FOR_DEFAULT_HORIZONTAL_MENU": "Horizontal Menu",
      "STRING_FOR_CHORD_KEYBOARD_MODE_ROW": "Chord Row Mode",
@@ -80,10 +80,10 @@ index 683a26648..cbaab814b 100644
    }
  }
 diff --git a/src/deluge/gui/l10n/g_english.cpp b/src/deluge/gui/l10n/g_english.cpp
-index 0032e81ac..6353111b6 100644
+index 6fae64062..aea8fdcdf 100644
 --- a/src/deluge/gui/l10n/g_english.cpp
 +++ b/src/deluge/gui/l10n/g_english.cpp
-@@ -1014,6 +1014,23 @@ PLACE_SDRAM_DATA Language english{
+@@ -1017,6 +1017,23 @@ PLACE_SDRAM_DATA Language english{
          {STRING_FOR_DEFAULT_HORIZONTAL_MENU, "Horizontal Menu"},
          {STRING_FOR_CHORD_KEYBOARD_MODE_ROW, "Chord Row Mode"},
          {STRING_FOR_CHORD_KEYBOARD_MODE_COLUMN, "Chord Column Mode"},
@@ -108,10 +108,10 @@ index 0032e81ac..6353111b6 100644
  };
  } // namespace deluge::l10n::built_in
 diff --git a/src/deluge/gui/l10n/g_seven_segment.cpp b/src/deluge/gui/l10n/g_seven_segment.cpp
-index 2024bd2f7..e0acc3899 100644
+index 54ec29a9c..181ebe17d 100644
 --- a/src/deluge/gui/l10n/g_seven_segment.cpp
 +++ b/src/deluge/gui/l10n/g_seven_segment.cpp
-@@ -565,6 +565,17 @@ PLACE_SDRAM_DATA Language seven_segment{
+@@ -568,6 +568,17 @@ PLACE_SDRAM_DATA Language seven_segment{
          {STRING_FOR_DEFAULT_USE_LAST_CLIP_TYPE, "LAST"},
          {STRING_FOR_FAVOURITES_EMPTY, "NONE"},
          {STRING_FOR_DEFAULT_HORIZONTAL_MENU, "HORZ"},
@@ -130,10 +130,10 @@ index 2024bd2f7..e0acc3899 100644
      &built_in::english,
  };
 diff --git a/src/deluge/gui/l10n/seven_segment.json b/src/deluge/gui/l10n/seven_segment.json
-index bc5dd6c8c..6375189ca 100644
+index 2cca8f9ec..6da943122 100644
 --- a/src/deluge/gui/l10n/seven_segment.json
 +++ b/src/deluge/gui/l10n/seven_segment.json
-@@ -608,6 +608,17 @@
+@@ -611,6 +611,17 @@
  
          "STRING_FOR_FAVOURITES_EMPTY": "NONE",
  
@@ -153,10 +153,10 @@ index bc5dd6c8c..6375189ca 100644
      }
  }
 diff --git a/src/deluge/gui/l10n/strings.h b/src/deluge/gui/l10n/strings.h
-index 2039f041f..20d7e57c5 100644
+index 1910cd4db..29b812cd3 100644
 --- a/src/deluge/gui/l10n/strings.h
 +++ b/src/deluge/gui/l10n/strings.h
-@@ -1146,6 +1146,24 @@ enum class String : size_t {
+@@ -1149,6 +1149,24 @@ enum class String : size_t {
  	STRING_FOR_CHORD_KEYBOARD_MODE_ROW,
  	STRING_FOR_CHORD_KEYBOARD_MODE_COLUMN,
  
@@ -540,7 +540,7 @@ index 000000000..c5cba1e4f
 +};
 +} // namespace deluge::gui::menu_item::arpeggiator
 diff --git a/src/deluge/gui/ui/menus.cpp b/src/deluge/gui/ui/menus.cpp
-index 7bbd559f6..20b19701b 100644
+index 45acfb105..d76707ad3 100644
 --- a/src/deluge/gui/ui/menus.cpp
 +++ b/src/deluge/gui/ui/menus.cpp
 @@ -2,8 +2,11 @@
@@ -646,7 +646,7 @@ index 7bbd559f6..20b19701b 100644
          &randomizerMenu,
      },
 diff --git a/src/deluge/modulation/arpeggiator.cpp b/src/deluge/modulation/arpeggiator.cpp
-index acb15e4dc..adb338ccc 100644
+index 60b18d181..fb80540fb 100644
 --- a/src/deluge/modulation/arpeggiator.cpp
 +++ b/src/deluge/modulation/arpeggiator.cpp
 @@ -25,6 +25,8 @@
@@ -730,7 +730,7 @@ index acb15e4dc..adb338ccc 100644
  			playedFirstArpeggiatedNoteYet = false;
  			gateCurrentlyActive = false;
  
-@@ -388,6 +418,21 @@ void Arpeggiator::noteOn(ArpeggiatorSettings* settings, int32_t noteCode, int32_
+@@ -400,6 +430,21 @@ void Arpeggiator::noteOn(ArpeggiatorSettings* settings, int32_t noteCode, int32_
  }
  
  void Arpeggiator::noteOff(ArpeggiatorSettings* settings, int32_t noteCodePreArp, ArpReturnInstruction* instruction) {
@@ -752,7 +752,7 @@ index acb15e4dc..adb338ccc 100644
  	int32_t notesKey = notes.search(noteCodePreArp, GREATER_OR_EQUAL);
  	if (notesKey < notes.getNumElements()) {
  
-@@ -485,8 +530,40 @@ void Arpeggiator::noteOff(ArpeggiatorSettings* settings, int32_t noteCodePreArp,
+@@ -497,8 +542,40 @@ void Arpeggiator::noteOff(ArpeggiatorSettings* settings, int32_t noteCodePreArp,
  		playedFirstArpeggiatedNoteYet = false;
  	}
  }
@@ -793,7 +793,7 @@ index acb15e4dc..adb338ccc 100644
  		// if off make sure there aren't any notes waiting to start
  		if (anyPending) {
  			for (int i = 0; i < notes.getNumElements(); i++) {
-@@ -521,6 +598,11 @@ bool Arpeggiator::hasPendingNotes(ArpeggiatorSettings* settings) {
+@@ -533,6 +610,11 @@ bool Arpeggiator::hasPendingNotes(ArpeggiatorSettings* settings) {
  		return ArpeggiatorBase::hasPendingNotes(settings);
  	}
  
@@ -805,7 +805,7 @@ index acb15e4dc..adb338ccc 100644
  	if (!anyPending) {
  		return false;
  	}
-@@ -575,11 +657,41 @@ void ArpeggiatorBase::switchAnyNoteOff(ArpReturnInstruction* instruction) {
+@@ -587,11 +669,41 @@ void ArpeggiatorBase::switchAnyNoteOff(ArpReturnInstruction* instruction) {
  
  // Sets up the ratchet state if the probability is met
  void ArpeggiatorBase::maybeSetupNewRatchet(ArpeggiatorSettings* settings) {
@@ -849,7 +849,7 @@ index acb15e4dc..adb338ccc 100644
  		ratchetNotesMultiplier = getRandomWeighted2BitsAmount(settings->ratchetAmount);
  		ratchetNotesCount = 1 << ratchetNotesMultiplier;
  		if (settings->syncLevel == SyncLevel::SYNC_LEVEL_128TH) {
-@@ -603,6 +715,265 @@ void ArpeggiatorBase::maybeSetupNewRatchet(ArpeggiatorSettings* settings) {
+@@ -615,6 +727,265 @@ void ArpeggiatorBase::maybeSetupNewRatchet(ArpeggiatorSettings* settings) {
  		ratchetNotesCount = 0;
  	}
  	ratchetNotesIndex = 0;
@@ -1115,7 +1115,7 @@ index acb15e4dc..adb338ccc 100644
  }
  
  uint32_t ArpeggiatorBase::calculateSpreadVelocity(uint8_t velocity, int32_t spreadVelocityForCurrentStep) {
-@@ -838,7 +1209,8 @@ void ArpeggiatorForDrum::switchNoteOn(ArpeggiatorSettings* settings, ArpReturnIn
+@@ -850,7 +1221,8 @@ void ArpeggiatorForDrum::switchNoteOn(ArpeggiatorSettings* settings, ArpReturnIn
  		}
  		active_note.baseVelocity = velocity;
  		// Now apply velocity spread to the base velocity
@@ -1125,7 +1125,7 @@ index acb15e4dc..adb338ccc 100644
  		active_note.velocity = velocity;
  		// Get current sequence note
  		int16_t note;
-@@ -923,6 +1295,20 @@ int8_t ArpeggiatorBase::getRandomWeighted2BitsAmount(uint32_t value) {
+@@ -935,6 +1307,20 @@ int8_t ArpeggiatorBase::getRandomWeighted2BitsAmount(uint32_t value) {
  }
  
  void ArpeggiatorBase::calculateRandomizerAmounts(ArpeggiatorSettings* settings) {
@@ -1146,7 +1146,7 @@ index acb15e4dc..adb338ccc 100644
  	if (settings->randomizerLock) {
  		// Store generated randomized values in an array so we can repeat the sequence
  		if (resetLockedRandomizerValuesNextTime
-@@ -1266,7 +1652,10 @@ void Arpeggiator::rearrangePatterntArpNotes(ArpeggiatorSettings* settings) {
+@@ -1278,7 +1664,10 @@ void Arpeggiator::rearrangePatterntArpNotes(ArpeggiatorSettings* settings) {
  	uint32_t notesByPatternIndex;
  	int32_t numNotes = notes.getNumElements();
  	for (uint32_t i = 0; i < numNotes; i++) {
@@ -1158,7 +1158,7 @@ index acb15e4dc..adb338ccc 100644
  		// insert at the position in the array indicated by the pattern
  		error = notesByPattern.insertAtIndex(notesByPatternIndex);
  		if (error != Error::NONE) {
-@@ -1368,7 +1757,8 @@ void Arpeggiator::switchNoteOn(ArpeggiatorSettings* settings, ArpReturnInstructi
+@@ -1380,7 +1769,8 @@ void Arpeggiator::switchNoteOn(ArpeggiatorSettings* settings, ArpReturnInstructi
  		}
  		arpNote->baseVelocity = velocity;
  		// Now apply velocity spread to the base velocity
@@ -1168,7 +1168,7 @@ index acb15e4dc..adb338ccc 100644
  		arpNote->velocity = velocity;
  		// Get current sequence note
  		int16_t note = 0;
-@@ -1484,6 +1874,7 @@ bool ArpeggiatorBase::hasPendingNotes(ArpeggiatorSettings* settings) {
+@@ -1496,6 +1886,7 @@ bool ArpeggiatorBase::hasPendingNotes(ArpeggiatorSettings* settings) {
  // May switch notes on and/or off.
  void ArpeggiatorBase::render(ArpeggiatorSettings* settings, ArpReturnInstruction* instruction, int32_t numSamples,
                               uint32_t gateThreshold, uint32_t phaseIncrement) {
@@ -1176,7 +1176,7 @@ index acb15e4dc..adb338ccc 100644
  	if (handlePendingNotes(settings, instruction)) {
  		return;
  	}
-@@ -1492,6 +1883,27 @@ void ArpeggiatorBase::render(ArpeggiatorSettings* settings, ArpReturnInstruction
+@@ -1504,6 +1895,27 @@ void ArpeggiatorBase::render(ArpeggiatorSettings* settings, ArpReturnInstruction
  	}
  
  	uint32_t maxGate = 1 << 24;
@@ -1204,7 +1204,7 @@ index acb15e4dc..adb338ccc 100644
  
  	uint32_t gateThresholdSmall = gateThreshold >> 8;
  
-@@ -1519,29 +1931,33 @@ void ArpeggiatorBase::render(ArpeggiatorSettings* settings, ArpReturnInstruction
+@@ -1531,29 +1943,33 @@ void ArpeggiatorBase::render(ArpeggiatorSettings* settings, ArpReturnInstruction
  		gateThresholdSmall = (uint32_t)signedGateThreshold;
  	}
  
@@ -1251,7 +1251,7 @@ index acb15e4dc..adb338ccc 100644
  	}
  	if (!syncedNow) {
  		gatePos &= (maxGate - 1);
-@@ -1579,9 +1995,35 @@ int32_t ArpeggiatorBase::doTickForward(ArpeggiatorSettings* settings, ArpReturnI
+@@ -1591,9 +2007,35 @@ int32_t ArpeggiatorBase::doTickForward(ArpeggiatorSettings* settings, ArpReturnI
  
  	if (!howFarIntoPeriod) {
  		if (hasAnyInputNotesActive()) {
@@ -1290,7 +1290,7 @@ index acb15e4dc..adb338ccc 100644
  		}
  		howFarIntoPeriod = ticksPerPeriod;
  	}
-@@ -1628,6 +2070,11 @@ void ArpeggiatorSettings::cloneFrom(ArpeggiatorSettings const* other) {
+@@ -1640,6 +2082,11 @@ void ArpeggiatorSettings::cloneFrom(ArpeggiatorSettings const* other) {
  	numStepRepeats = other->numStepRepeats;
  	includeInKitArp = other->includeInKitArp;
  	randomizerLock = other->randomizerLock;
@@ -1302,7 +1302,7 @@ index acb15e4dc..adb338ccc 100644
  	syncType = other->syncType;
  	syncLevel = other->syncLevel;
  	mpeVelocity = other->mpeVelocity;
-@@ -1664,6 +2111,28 @@ bool ArpeggiatorSettings::readCommonTagsFromFile(Deserializer& reader, char cons
+@@ -1676,6 +2123,28 @@ bool ArpeggiatorSettings::readCommonTagsFromFile(Deserializer& reader, char cons
  	else if (!strcmp(tagName, "randomizerLock")) {
  		randomizerLock = reader.readTagOrAttributeValueInt();
  	}
@@ -1331,7 +1331,7 @@ index acb15e4dc..adb338ccc 100644
  	else if (!strcmp(tagName, "lastLockedNoteProb")) {
  		lastLockedNoteProbabilityParameterValue = reader.readTagOrAttributeValueInt();
  	}
-@@ -1873,6 +2342,11 @@ void ArpeggiatorSettings::writeCommonParamsToFile(Serializer& writer, Song* song
+@@ -1885,6 +2354,11 @@ void ArpeggiatorSettings::writeCommonParamsToFile(Serializer& writer, Song* song
  	writer.writeAttribute("mpeVelocity", (char*)arpMpeModSourceToString(mpeVelocity));
  	writer.writeAttribute("stepRepeat", numStepRepeats);
  	writer.writeAttribute("randomizerLock", randomizerLock);

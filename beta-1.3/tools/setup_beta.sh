@@ -1,6 +1,6 @@
 #!/bin/bash
 # Sets up the community firmware v1.3 with our fixes, for a fresh container: the community firmware's source at the
-# release tag v1.3.0 (cloned read-only: pushing is disabled, see CLAUDE.md), beta-1.3/patches applied on a local branch,
+# release tag v1.3.1 (cloned read-only: pushing is disabled, see CLAUDE.md), beta-1.3/patches applied on a local branch,
 # the dbt toolchain v22 (GCC 14; the beta doesn't build with v16), a Release build, and blockcount.so for the emulator
 # tests. Idempotent: what is already there is kept (an existing tree is not patched again).
 #
@@ -8,7 +8,7 @@
 # Environment (defaults):
 #   WORK=/home/user/work
 #   UPSTREAM=$WORK/DelugeFirmware-beta   the clone of SynthstromAudible/DelugeFirmware (blob-less, read-only)
-#   TREE=$WORK/beta-fixes                the firmware tree: a worktree at v1.3.0, the patches on it
+#   TREE=$WORK/beta-fixes                the firmware tree: a worktree at v1.3.1, the patches on it
 #   BRANCH=beta-fixes                    its local branch (never pushed)
 #   TOOLCHAIN=$WORK/tc22                 holds toolchain/v22/linux-x86_64 (compiler, cmake, ninja: about 700 MB)
 #   NO_BUILD=1                           stop after the tree and the toolchain
@@ -19,8 +19,9 @@ set -euo pipefail
 
 REPO=$(cd "$(dirname "$0")/../.." && pwd)
 BETA=$REPO/beta-1.3
-# The base: the v1.3.0 release (until 12 November 2026 the beta 62a516c2; that series is in git history, 6ac932f)
-BASE_SHORT=v1.3.0
+# The base: the v1.3.1 release (until 26 December 2026 v1.3.0: that series is in git history, d11b6b7; until 12 November
+# 2026 the beta 62a516c2: 6ac932f)
+BASE_SHORT=v1.3.1
 WORK=${WORK:-/home/user/work}
 UPSTREAM=${UPSTREAM:-$WORK/DelugeFirmware-beta}
 if [ "${FEATURES:-}" = 1 ]; then

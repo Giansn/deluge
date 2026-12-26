@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 2 Oct 2026 09:07:53 +0000
-Subject: [PATCH 31/36] Ticks that arrive together don't make the external
+Subject: [PATCH 26/30] Ticks that arrive together don't make the external
  clock's tick time 0: no E427 recording a parameter
 
 On an external clock, PlaybackHandler measures the time per tick from the
@@ -74,3 +74,6 @@ index 45d623210..02c6cfd2d 100644
  	}
  }
  
+-- 
+2.43.0
+

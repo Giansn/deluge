@@ -250,6 +250,22 @@ input): 4,273 inputs, no problem, no wild access, no write through null, no erro
 | Unchanged, the fault reproduces on v1.3.0 | 0008, 0009, 0011, 0015, 0017-0022, 0024-0026, 0101-0103, 0106-0111, 0113, 0115-0118 | each test fails on v1.3.0 (0008: the seed 152 replay freezes with its E411 at input 954) |
 | Unchanged, no reproduction on v1.3.0 | 0001, 0007, 0012, 0112 | the faulty code is unchanged; 0001's replay no longer reaches SM01 (the UI answers differently, so the recorded inputs diverge), 0007 has only its fuzzer seeds, 0012 is a race the card routine now wins in the emulator, the seed 152 replay stops at 0008's fault first |
 
+**Port to v1.3.1 (26 December 2026).** Upstream released v1.3.1 (tag `19ac773c8`, 21 December 2026; 37 commits after
+v1.3.0: crash fixes, plus slicing only a file's loop region, transpose from the clip's Actions menu and a centre stop on
+the gold knobs; no file in `dsp/` changed). Every patch was checked as before: applied, compared with what upstream
+changed there, and its test run on unpatched v1.3.1. Result: 30 of 36 patches stay, now on v1.3.1 (`patches/series`; the
+v1.3.0 series is in git history, commit d11b6b7).
+
+| On v1.3.1 | Patches | Why |
+|---|---|---|
+| Dropped, fixed upstream | 0013, 0106, 0108, 0110, 0113 (#5489), 0118 (#5263) | #5489 (the arranger's automation view asks for the clip it edits, none in the arranger, and its undo and redo stay with it) does what the five did; #5263 records the root view in an Action. Each test fails on v1.3.0 and passes on v1.3.1 without the patch |
+| Reduced | 0020, 0024 | 0020: the automation view's parameter list now wraps upstream; the other six places don't. 0024: a parameter shortcut no longer reads `wrapEditing` past an audio Clip upstream; the note editor's i008 and the two null reads are unchanged |
+| Unchanged, the fault reproduces on v1.3.1 | 0006, 0009, 0011, 0014, 0015, 0017-0019, 0021, 0022, 0025, 0026, 0101-0103, 0105, 0107, 0109, 0111, 0115-0117 | each test fails on v1.3.1. 0006: v1.3.1's new recovery for a stalled OLED bus (#5508) doesn't cover these freezes (all five checks of `oom_robust` fail) |
+| Unchanged, no test that fails on v1.3.1 | 0001, 0002, 0007, 0008, 0012, 0112 | the faulty code is unchanged (as on v1.3.0) |
+
+One change in the rig: `SoundEditor::setup()` has a fourth argument since v1.3.1 (what a kit's menu edits), so the
+feature tests open menus through `Rig13.sound_editor_setup()`, which knows both forms.
+
 | Patch | Fault on 62a516c2 | Found by | Test |
 |---|---|---|---|
 | 0001 | SM01: undo leaves a recorded note outside the scale, SHIFT + SCALE freezes | fuzz seed 1 | `sm01_replay` (LONG=1) |

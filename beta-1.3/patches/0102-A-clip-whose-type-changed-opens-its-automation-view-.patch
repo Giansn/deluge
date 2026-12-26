@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 1 Oct 2026 18:06:06 +0000
-Subject: [PATCH 12/36] A clip whose type changed opens its automation view
+Subject: [PATCH 11/30] A clip whose type changed opens its automation view
  without the old parameter
 
 The transitions into a clip that was left in the automation view (session view in rows and in grid,
@@ -25,10 +25,10 @@ CV); without a type change the selection stays.
  4 files changed, 21 insertions(+), 9 deletions(-)
 
 diff --git a/src/deluge/gui/views/arranger_view.cpp b/src/deluge/gui/views/arranger_view.cpp
-index 89c2e7690..3ee350085 100644
+index dbf77026a..f5dda1a90 100644
 --- a/src/deluge/gui/views/arranger_view.cpp
 +++ b/src/deluge/gui/views/arranger_view.cpp
-@@ -1842,6 +1842,7 @@ void ArrangerView::transitionToClipView(ClipInstance* clipInstance) {
+@@ -1846,6 +1846,7 @@ void ArrangerView::transitionToClipView(ClipInstance* clipInstance) {
  		// accidentally render stale arranger automation state into the animation store.
  		automationView.onArrangerView = false;
  		automationView.navSysId = automationView.getNavSysId();
@@ -37,10 +37,10 @@ index 89c2e7690..3ee350085 100644
  
  		if (clip->type == ClipType::INSTRUMENT) {
 diff --git a/src/deluge/gui/views/automation_view.cpp b/src/deluge/gui/views/automation_view.cpp
-index 2034689f3..0c93d0909 100644
+index 4ec137d22..7991678f2 100644
 --- a/src/deluge/gui/views/automation_view.cpp
 +++ b/src/deluge/gui/views/automation_view.cpp
-@@ -431,15 +431,7 @@ void AutomationView::initializeView() {
+@@ -438,15 +438,7 @@ void AutomationView::initializeView() {
  		// only applies to instrument clips (not audio)
  		if (clip) {
  			// check if we for some reason, left the automation view, then switched clip types, then came back in
@@ -57,7 +57,7 @@ index 2034689f3..0c93d0909 100644
  
  			// if we're in a kit, we want to make sure the param selected is valid for current context
  			// e.g. only UNPATCHED_GLOBAL param kind's can be used with Kit Affect Entire enabled
-@@ -3205,6 +3197,22 @@ bool AutomationView::inAutomationEditor() {
+@@ -3316,6 +3308,22 @@ bool AutomationView::inAutomationEditor() {
  	return true;
  }
  
@@ -81,7 +81,7 @@ index 2034689f3..0c93d0909 100644
  	automationParamType = AutomationParamType::PER_SOUND;
  	if (!onArrangerView && !inAutomationEditor()) {
 diff --git a/src/deluge/gui/views/automation_view.h b/src/deluge/gui/views/automation_view.h
-index 663b5da50..05ca49147 100644
+index 8c64ff055..53bb5585d 100644
 --- a/src/deluge/gui/views/automation_view.h
 +++ b/src/deluge/gui/views/automation_view.h
 @@ -69,6 +69,7 @@ public:
@@ -93,10 +93,10 @@ index 663b5da50..05ca49147 100644
  	bool onAutomationOverview();
  	bool inAutomationEditor();
 diff --git a/src/deluge/gui/views/session_view.cpp b/src/deluge/gui/views/session_view.cpp
-index d571c07f2..92886107b 100644
+index 2f4b4d209..edc5c5857 100644
 --- a/src/deluge/gui/views/session_view.cpp
 +++ b/src/deluge/gui/views/session_view.cpp
-@@ -2826,6 +2826,7 @@ void SessionView::transitionToViewForClip(Clip* clip) {
+@@ -2827,6 +2827,7 @@ void SessionView::transitionToViewForClip(Clip* clip) {
  		// accidentally render stale arranger automation state into the animation store.
  		automationView.onArrangerView = false;
  		automationView.navSysId = automationView.getNavSysId();
@@ -104,7 +104,7 @@ index d571c07f2..92886107b 100644
  		automationView.setAutomationParamType();
  
  		// Store rows 1..kDisplayHeight hold the visible clip rows; rows 0 and kDisplayHeight + 1 are reserved for
-@@ -4651,6 +4652,7 @@ void SessionView::gridTransitionToViewForClip(Clip* clip) {
+@@ -4655,6 +4656,7 @@ void SessionView::gridTransitionToViewForClip(Clip* clip) {
  		// accidentally render stale arranger automation state into the animation store.
  		automationView.onArrangerView = false;
  		automationView.navSysId = automationView.getNavSysId();
@@ -112,3 +112,6 @@ index d571c07f2..92886107b 100644
  		automationView.setAutomationParamType();
  
  		if (clip->type == ClipType::INSTRUMENT) {
+-- 
+2.43.0
+

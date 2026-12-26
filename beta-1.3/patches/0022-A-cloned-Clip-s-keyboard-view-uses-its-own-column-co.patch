@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 2 Oct 2026 05:05:01 +0000
-Subject: [PATCH 27/36] A cloned Clip's keyboard view uses its own column
+Subject: [PATCH 23/30] A cloned Clip's keyboard view uses its own column
  controls: no crash once the original is deleted
 
 A Clip's keyboard state holds the keyboard view's column controls
@@ -66,3 +66,6 @@ index 7a9547a8b..1b24ccb07 100644
  ControlColumn* ColumnControlState::getColumnForFunc(ColumnControlFunction func) {
  	switch (func) {
  	case VELOCITY:
+-- 
+2.43.0
+

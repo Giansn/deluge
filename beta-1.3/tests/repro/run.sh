@@ -5,6 +5,8 @@
 # regression tests), those of 0012 and the SM01 replay (0001) pass too but the code is unchanged (0012 a race the card
 # routine now wins, the replay no longer reaches SM01), the seed 152 replay stops earlier there, at 0008's E411; all
 # others fail on v1.3.0 and pass with the patches.
+# Since 26 December 2026 the patches are on v1.3.1: there the tests of 0013, 0106, 0108, 0110, 0113 and 0118 pass
+# without them too (fixed upstream, dropped; the tests stay as regression tests), the others as on v1.3.0.
 #   save_4917_emu.py      0002: a saved song has no duplicate <audioClip> attributes, a named CV track its channel
 #   songswap_e455_emu.py  0003: a song change while playing, the old song with an arrangement: no E455
 #   kitrow_emu.py         0004: a synth into a kit row: the view not on the freed drum, LEARN + knob no E412

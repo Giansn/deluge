@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 12 Nov 2026 08:57:31 +0000
-Subject: [PATCH 11/36] RECORD AUDIO with threshold recording on: BACK ends the
+Subject: [PATCH 10/30] RECORD AUDIO with threshold recording on: BACK ends the
  recorder again
 
 Since #4678 feedAudio() keeps a margin before the threshold, so numSamplesCaptured isn't 0 while threshold
@@ -39,3 +39,6 @@ index 98029e0c7..36f0e5018 100644
  		abort();
  	}
  }
+-- 
+2.43.0
+

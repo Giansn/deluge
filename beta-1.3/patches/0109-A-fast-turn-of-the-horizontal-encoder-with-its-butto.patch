@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 1 Oct 2026 23:07:16 +0000
-Subject: [PATCH 21/36] A fast turn of the horizontal encoder with its button
+Subject: [PATCH 18/30] A fast turn of the horizontal encoder with its button
  held zooms one step in the turn's direction
 
 Since the encoder overhaul (#4529) TimelineView::horizontalEncoderAction()
@@ -36,3 +36,6 @@ index 8b6a5969b..ac8a58d36 100644
  			uint32_t newZoom = zoomMagnitude == -1 ? oldXZoom >> 1 : oldXZoom << 1;
  			uint32_t clipLengthMaxZoom = getMaxZoom();
  
+-- 
+2.43.0
+

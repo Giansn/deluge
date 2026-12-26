@@ -1,6 +1,7 @@
-# The order tools/setup_beta.sh applies the patches in (on v1.3.0): the order they were made in, since some of ours
+# The order tools/setup_beta.sh applies the patches in (on v1.3.1): the order they were made in, since some of ours
 # build on the helper session's (0102 before 0024, for one). A patch not listed here is applied after these, in name
-# order. Dropped in the port to v1.3.0 (fixed there): 0003, 0004, 0005, 0010, 0016, 0023, 0114; see NIGHTLY.md 7.
+# order. Fixed upstream and dropped: in v1.3.0 0003, 0004, 0005, 0010, 0016, 0023, 0114; in v1.3.1 0013, 0106, 0108,
+# 0110, 0113, 0118; see NIGHTLY.md 7.
 0001-Undo-keeps-every-note-still-in-a-scale-mode-clip-in-.patch
 0002-Guard-allowNoteTails-against-a-kit-row-without-a-Par.patch
 0006-No-freeze-when-external-RAM-runs-out-on-a-stale-samp.patch
@@ -10,30 +11,24 @@
 0101-Audition-pad-SAVE-opens-the-kit-row-save-only-for-a-.patch
 0011-A-track-or-mixdown-export-no-longer-hangs-when-a-ste.patch
 0012-An-aborted-stem-recording-no-longer-leaves-a-broken-.patch
-0013-No-E369-in-the-arranger-s-automation-view-without-a-.patch
 0014-RECORD-AUDIO-with-threshold-recording-on-BACK-ends-t.patch
 0102-A-clip-whose-type-changed-opens-its-automation-view-.patch
 0015-No-crash-on-SYNTH-KIT-MIDI-or-CV-in-a-menu-once-hori.patch
 0017-No-memory-corruption-from-a-MIDI-clip-with-MPE-outpu.patch
 0103-MOD-buttons-in-a-CV-clip-no-longer-write-through-a-n.patch
 0105-A-new-Song-has-a-forward-sequence-direction-initiali.patch
-0106-Undo-in-the-arranger-s-automation-view-goes-back-to-.patch
 0018-No-E427-on-a-two-pad-ramp-up-to-the-end-in-the-autom.patch
 0107-A-fast-vertical-turn-in-song-and-arranger-view-moves.patch
-0108-The-horizontal-encoder-in-the-arranger-s-automation-.patch
 0109-A-fast-turn-of-the-horizontal-encoder-with-its-butto.patch
-0110-The-arranger-s-automation-view-takes-no-type-from-th.patch
 0111-The-arranger-s-automation-view-ends-with-the-arrange.patch
 0019-No-crash-on-a-fast-select-turn-with-a-clip-instance-.patch
-0020-Seven-more-places-take-a-fast-encoder-turn-whole-no-.patch
+0020-Six-more-places-take-a-fast-encoder-turn-whole-no-ha.patch
 0021-MIDI-follow-forgets-a-Clip-however-it-s-deleted-no-n.patch
 0022-A-cloned-Clip-s-keyboard-view-uses-its-own-column-co.patch
 0112-A-song-swap-doesn-t-ask-an-Instrument-that-isn-t-aud.patch
 0024-The-automation-view-s-note-editor-is-for-instrument-.patch
-0113-Undo-and-redo-of-an-edit-in-the-arranger-s-automatio.patch
 0025-Ticks-that-arrive-together-don-t-make-the-external-c.patch
 0115-The-automation-view-regains-focus-without-a-paramete.patch
 0026-BACK-in-the-performance-view-after-a-song-load-doesn.patch
 0116-No-stem-export-while-the-output-is-being-resampled-n.patch
 0117-Preset-navigation-with-every-preset-in-the-song-alre.patch
-0118-An-Action-records-the-root-UI-it-was-made-over-no-un.patch

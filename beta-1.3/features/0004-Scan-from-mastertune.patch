@@ -1,4 +1,4 @@
-From c0ea618063e9b4990ccfb0b1e59b699e34e3226d Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 18 Nov 2026 21:16:36 +0000
 Subject: [PATCH] Scan from mastertune: a tuner, tempo meter and key finder on
@@ -948,10 +948,10 @@ index 000000000..167cdb354
 +
 +} // namespace deluge::dsp
 diff --git a/src/deluge/gui/l10n/english.json b/src/deluge/gui/l10n/english.json
-index d077176d1..e66687267 100644
+index 8bd6e49c0..8f02f63f3 100644
 --- a/src/deluge/gui/l10n/english.json
 +++ b/src/deluge/gui/l10n/english.json
-@@ -1021,6 +1021,7 @@
+@@ -1024,6 +1024,7 @@
      "STRING_FOR_CPU_MONITOR": "CPU Monitor",
      "STRING_FOR_CPU_ALERTS": "Alerts",
      "STRING_FOR_TUNING": "Tuning",
@@ -961,10 +961,10 @@ index d077176d1..e66687267 100644
    }
  }
 diff --git a/src/deluge/gui/l10n/g_english.cpp b/src/deluge/gui/l10n/g_english.cpp
-index d2b1945fa..4e0c116b5 100644
+index a20c02851..a5914818c 100644
 --- a/src/deluge/gui/l10n/g_english.cpp
 +++ b/src/deluge/gui/l10n/g_english.cpp
-@@ -1035,6 +1035,7 @@ PLACE_SDRAM_DATA Language english{
+@@ -1038,6 +1038,7 @@ PLACE_SDRAM_DATA Language english{
          {STRING_FOR_CPU_ALERTS, "Alerts"},
          {STRING_FOR_TUNING, "Tuning"},
          {STRING_FOR_MASTER_TUNE, "Master tune (Hz)"},
@@ -973,10 +973,10 @@ index d2b1945fa..4e0c116b5 100644
  };
  } // namespace deluge::l10n::built_in
 diff --git a/src/deluge/gui/l10n/g_seven_segment.cpp b/src/deluge/gui/l10n/g_seven_segment.cpp
-index 1cecbf3e4..7522bc869 100644
+index 142364dcc..208204936 100644
 --- a/src/deluge/gui/l10n/g_seven_segment.cpp
 +++ b/src/deluge/gui/l10n/g_seven_segment.cpp
-@@ -580,6 +580,7 @@ PLACE_SDRAM_DATA Language seven_segment{
+@@ -583,6 +583,7 @@ PLACE_SDRAM_DATA Language seven_segment{
          {STRING_FOR_CPU_ALERTS, "ALRT"},
          {STRING_FOR_TUNING, "TUNE"},
          {STRING_FOR_MASTER_TUNE, "MTUN"},
@@ -985,10 +985,10 @@ index 1cecbf3e4..7522bc869 100644
      &built_in::english,
  };
 diff --git a/src/deluge/gui/l10n/seven_segment.json b/src/deluge/gui/l10n/seven_segment.json
-index b33cb9445..01fcb1815 100644
+index 2542d0241..8500f1828 100644
 --- a/src/deluge/gui/l10n/seven_segment.json
 +++ b/src/deluge/gui/l10n/seven_segment.json
-@@ -623,6 +623,7 @@
+@@ -626,6 +626,7 @@
          "STRING_FOR_CPU_MONITOR": "CPU",
          "STRING_FOR_CPU_ALERTS": "ALRT",
          "STRING_FOR_TUNING": "TUNE",
@@ -998,10 +998,10 @@ index b33cb9445..01fcb1815 100644
      }
  }
 diff --git a/src/deluge/gui/l10n/strings.h b/src/deluge/gui/l10n/strings.h
-index 5c7c856a4..3f3f3c329 100644
+index d3386ee60..6d1e8d375 100644
 --- a/src/deluge/gui/l10n/strings.h
 +++ b/src/deluge/gui/l10n/strings.h
-@@ -1169,6 +1169,7 @@ enum class String : size_t {
+@@ -1172,6 +1172,7 @@ enum class String : size_t {
  	STRING_FOR_CPU_ALERTS,
  	STRING_FOR_TUNING,
  	STRING_FOR_MASTER_TUNE,
@@ -1010,7 +1010,7 @@ index 5c7c856a4..3f3f3c329 100644
  };
  
 diff --git a/src/deluge/gui/ui/menus.cpp b/src/deluge/gui/ui/menus.cpp
-index f600a5e7c..86bcd07f8 100644
+index f0424cc00..e3dea0def 100644
 --- a/src/deluge/gui/ui/menus.cpp
 +++ b/src/deluge/gui/ui/menus.cpp
 @@ -97,6 +97,7 @@
@@ -1021,7 +1021,7 @@ index f600a5e7c..86bcd07f8 100644
  #include "gui/menu_item/menu_item.h"
  #include "gui/menu_item/midi/after_touch_to_mono.h"
  #include "gui/menu_item/midi/bank.h"
-@@ -1933,10 +1934,13 @@ PLACE_SDRAM_BSS CpuMonitorMode cpuMonitorMenu{STRING_FOR_CPU_MONITOR, STRING_FOR
+@@ -1936,10 +1937,13 @@ PLACE_SDRAM_BSS CpuMonitorMode cpuMonitorMenu{STRING_FOR_CPU_MONITOR, STRING_FOR
  
  // Settings > Tuning (mastertune): the reference pitch of A4
  PLACE_SDRAM_BSS MasterTuneHz masterTuneMenu{STRING_FOR_MASTER_TUNE, STRING_FOR_MASTER_TUNE};
@@ -1036,7 +1036,7 @@ index f600a5e7c..86bcd07f8 100644
  };
  
 diff --git a/src/deluge/gui/ui/ui.cpp b/src/deluge/gui/ui/ui.cpp
-index cd77bbb15..d11909552 100644
+index 690bb3ce2..e25e93d31 100644
 --- a/src/deluge/gui/ui/ui.cpp
 +++ b/src/deluge/gui/ui/ui.cpp
 @@ -17,6 +17,7 @@
@@ -1057,7 +1057,7 @@ index cd77bbb15..d11909552 100644
  	uiNavigationHierarchy[0] = newUI;
  	numUIsOpen = 1;
  
-@@ -271,6 +275,9 @@ bool isUIOpen(UI* ui) {
+@@ -281,6 +285,9 @@ bool isAnyBrowserOpen() {
  bool doesOLEDNeedRendering = false;
  
  void nullifyUIs() {
@@ -1067,7 +1067,7 @@ index cd77bbb15..d11909552 100644
  	lastUIBeforeNullifying = getCurrentUI();
  	numUIsOpen = 0;
  	doesOLEDNeedRendering = false;
-@@ -506,7 +513,8 @@ EnumStringMap<UIType, util::to_underlying(UIType::UI_TYPE_COUNT)> uiTypeMap = {
+@@ -516,7 +523,8 @@ EnumStringMap<UIType, util::to_underlying(UIType::UI_TYPE_COUNT)> uiTypeMap = {
        {UIType::SAVE_SONG, "save_song"},
        {UIType::SESSION, "session"},
        {UIType::SLICER, "slicer"},
@@ -1656,7 +1656,7 @@ index 000000000..768ea4bb0
 +};
 +} // namespace deluge::gui::menu_item::scan
 diff --git a/src/deluge/processing/engines/audio_engine.cpp b/src/deluge/processing/engines/audio_engine.cpp
-index 8c3061757..995f3e858 100644
+index 4a19b1f57..f64e7de33 100644
 --- a/src/deluge/processing/engines/audio_engine.cpp
 +++ b/src/deluge/processing/engines/audio_engine.cpp
 @@ -180,6 +180,34 @@ constexpr uint32_t kInputMonitoringWarmupSamples = kSampleRate / 2;
@@ -1694,7 +1694,7 @@ index 8c3061757..995f3e858 100644
  volatile int voices_started_this_render = 0;
  bool headphonesPluggedIn;
  bool micPluggedIn;
-@@ -1416,6 +1444,11 @@ bool doSomeOutputting() {
+@@ -1419,6 +1447,11 @@ bool doSomeOutputting() {
  			i2sRXBufferPos -= (SSI_RX_BUFFER_NUM_SAMPLES << (NUM_MONO_INPUT_CHANNELS_MAGNITUDE + 2));
  		}
  

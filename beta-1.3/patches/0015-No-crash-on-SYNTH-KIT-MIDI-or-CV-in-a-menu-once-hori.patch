@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 1 Oct 2026 20:06:04 +0000
-Subject: [PATCH 13/36] No crash on SYNTH, KIT, MIDI or CV in a menu once
+Subject: [PATCH 12/30] No crash on SYNTH, KIT, MIDI or CV in a menu once
  horizontal menus are switched off
 
 HorizontalMenu::buttonAction() took the field buttons (and SCALE, CROSS) whatever the menu's rendering
@@ -45,3 +45,6 @@ index 04a60a2b9..40e7ba023 100644
  
  			// is the item already selected?
  			if (*current_item_ == previous) {
+-- 
+2.43.0
+

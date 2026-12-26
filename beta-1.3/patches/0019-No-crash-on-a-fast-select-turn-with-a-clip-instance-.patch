@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 2 Oct 2026 03:09:58 +0000
-Subject: [PATCH 24/36] No crash on a fast select turn with a clip instance
+Subject: [PATCH 20/30] No crash on a fast select turn with a clip instance
  held in arranger view
 
 Song::getNextSessionClipWithOutput() stepped the session Clip index by the turn's offset and stopped only
@@ -16,7 +16,7 @@ one Clip per detent, as single detents did, and never past the array's ends.
  2 files changed, 16 insertions(+), 3 deletions(-)
 
 diff --git a/src/deluge/model/song/song.cpp b/src/deluge/model/song/song.cpp
-index 0370022f6..b2bb2655f 100644
+index 23fe0f60a..37353289b 100644
 --- a/src/deluge/model/song/song.cpp
 +++ b/src/deluge/model/song/song.cpp
 @@ -1112,6 +1112,18 @@ Clip* Song::getSessionClipWithOutput(Output* output, int32_t requireSection, Cli
@@ -60,7 +60,7 @@ index 0370022f6..b2bb2655f 100644
  		}
  		// retrieve clip and return
 diff --git a/src/deluge/model/song/song.h b/src/deluge/model/song/song.h
-index 539fc922f..3faf6358e 100644
+index d49e2fea8..1f8b02b02 100644
 --- a/src/deluge/model/song/song.h
 +++ b/src/deluge/model/song/song.h
 @@ -293,6 +293,7 @@ public:
@@ -71,3 +71,6 @@ index 539fc922f..3faf6358e 100644
  	bool anyClipsSoloing;
  
  	ParamManager* getBackedUpParamManagerForExactClip(ModControllableAudio* modControllable, Clip* clip,
+-- 
+2.43.0
+

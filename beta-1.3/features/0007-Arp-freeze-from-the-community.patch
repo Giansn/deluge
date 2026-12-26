@@ -1,4 +1,4 @@
-From 5030dfcd1bc95901d27f21f467704841374971af Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 00:42:21 +0000
 Subject: [PATCH] Arp freeze from the community's open PR #5208: what the arp
@@ -198,10 +198,10 @@ index 000000000..c34d510b2
 +
 +} // namespace deluge::gui::context_menu
 diff --git a/src/deluge/gui/l10n/english.json b/src/deluge/gui/l10n/english.json
-index 914b5629a..3f9ed3315 100644
+index 8f00378fb..6872196c0 100644
 --- a/src/deluge/gui/l10n/english.json
 +++ b/src/deluge/gui/l10n/english.json
-@@ -1026,6 +1026,17 @@
+@@ -1029,6 +1029,17 @@
      "STRING_FOR_DJ_FILTER": "DJ",
      "STRING_FOR_COMMUNITY_FEATURE_USB_AUDIO": "USB audio",
      "STRING_FOR_RESTART_TO_APPLY": "Restart to apply",
@@ -221,10 +221,10 @@ index 914b5629a..3f9ed3315 100644
    }
  }
 diff --git a/src/deluge/gui/l10n/g_english.cpp b/src/deluge/gui/l10n/g_english.cpp
-index 41c909342..429eb82c1 100644
+index 44b54f563..865c3d7fd 100644
 --- a/src/deluge/gui/l10n/g_english.cpp
 +++ b/src/deluge/gui/l10n/g_english.cpp
-@@ -1040,6 +1040,17 @@ PLACE_SDRAM_DATA Language english{
+@@ -1043,6 +1043,17 @@ PLACE_SDRAM_DATA Language english{
          {STRING_FOR_COMMUNITY_FEATURE_USB_AUDIO, "USB audio"},
          {STRING_FOR_RESTART_TO_APPLY, "Restart to apply"},
          {STRING_FOR_USB_AUDIO_GAP, "USB audio gap"},
@@ -243,10 +243,10 @@ index 41c909342..429eb82c1 100644
  };
  } // namespace deluge::l10n::built_in
 diff --git a/src/deluge/gui/l10n/g_seven_segment.cpp b/src/deluge/gui/l10n/g_seven_segment.cpp
-index 1e675de0e..393411fd1 100644
+index b46605536..b49b34990 100644
 --- a/src/deluge/gui/l10n/g_seven_segment.cpp
 +++ b/src/deluge/gui/l10n/g_seven_segment.cpp
-@@ -585,6 +585,15 @@ PLACE_SDRAM_DATA Language seven_segment{
+@@ -588,6 +588,15 @@ PLACE_SDRAM_DATA Language seven_segment{
          {STRING_FOR_COMMUNITY_FEATURE_USB_AUDIO, "UAUD"},
          {STRING_FOR_RESTART_TO_APPLY, "RSTR"},
          {STRING_FOR_USB_AUDIO_GAP, "UGAP"},
@@ -263,10 +263,10 @@ index 1e675de0e..393411fd1 100644
      &built_in::english,
  };
 diff --git a/src/deluge/gui/l10n/seven_segment.json b/src/deluge/gui/l10n/seven_segment.json
-index 63f50ac69..a9acbec1f 100644
+index 75ed9a162..9bf8dfaa9 100644
 --- a/src/deluge/gui/l10n/seven_segment.json
 +++ b/src/deluge/gui/l10n/seven_segment.json
-@@ -628,6 +628,15 @@
+@@ -631,6 +631,15 @@
          "STRING_FOR_DJ_FILTER": "DJ",
          "STRING_FOR_COMMUNITY_FEATURE_USB_AUDIO": "UAUD",
          "STRING_FOR_RESTART_TO_APPLY": "RSTR",
@@ -284,10 +284,10 @@ index 63f50ac69..a9acbec1f 100644
      }
  }
 diff --git a/src/deluge/gui/l10n/strings.h b/src/deluge/gui/l10n/strings.h
-index 137a691c4..e9ca34172 100644
+index cfa50df57..e4fcfb0d0 100644
 --- a/src/deluge/gui/l10n/strings.h
 +++ b/src/deluge/gui/l10n/strings.h
-@@ -1174,6 +1174,18 @@ enum class String : size_t {
+@@ -1177,6 +1177,18 @@ enum class String : size_t {
  	STRING_FOR_COMMUNITY_FEATURE_USB_AUDIO, // mastertune: USB audio
  	STRING_FOR_RESTART_TO_APPLY,
  	STRING_FOR_USB_AUDIO_GAP,
@@ -408,7 +408,7 @@ index 4e9c52d6c..87c4fa9df 100644
  Settings::Settings(l10n::String name, l10n::String title) : menu_item::Submenu(name, title, subMenuEntries) {
  }
 diff --git a/src/deluge/gui/ui/menus.cpp b/src/deluge/gui/ui/menus.cpp
-index 86bcd07f8..a07c8b521 100644
+index e3dea0def..6a959e34b 100644
 --- a/src/deluge/gui/ui/menus.cpp
 +++ b/src/deluge/gui/ui/menus.cpp
 @@ -5,6 +5,7 @@
@@ -1743,7 +1743,7 @@ index df13771fc..f7526230d 100644
  };
  
 diff --git a/src/deluge/model/song/song.cpp b/src/deluge/model/song/song.cpp
-index 477bbd257..d2781262e 100644
+index 2761032f8..3d78e1d2e 100644
 --- a/src/deluge/model/song/song.cpp
 +++ b/src/deluge/model/song/song.cpp
 @@ -971,7 +971,8 @@ void Song::loadNextSong() {
@@ -1768,7 +1768,7 @@ index 477bbd257..d2781262e 100644
  }
  
 diff --git a/src/deluge/model/song/song.h b/src/deluge/model/song/song.h
-index 3faf6358e..218c79791 100644
+index 1f8b02b02..d3d7d841b 100644
 --- a/src/deluge/model/song/song.h
 +++ b/src/deluge/model/song/song.h
 @@ -272,7 +272,8 @@ public:
@@ -1782,7 +1782,7 @@ index 3faf6358e..218c79791 100644
  	Clip* getClipWithOutput(Output* output, bool mustBeActive = false, Clip* excludeClip = nullptr);
  	Error readFromFile(Deserializer& reader);
 diff --git a/src/deluge/modulation/arpeggiator.cpp b/src/deluge/modulation/arpeggiator.cpp
-index adb338ccc..0e098dd73 100644
+index fb80540fb..1465e2f27 100644
 --- a/src/deluge/modulation/arpeggiator.cpp
 +++ b/src/deluge/modulation/arpeggiator.cpp
 @@ -194,7 +194,7 @@ void ArpeggiatorForDrum::noteOn(ArpeggiatorSettings* settings, int32_t noteCode,
@@ -1803,7 +1803,7 @@ index adb338ccc..0e098dd73 100644
  				switchNoteOn(settings, instruction, false);
  			}
  		}
-@@ -515,7 +515,7 @@ void Arpeggiator::noteOff(ArpeggiatorSettings* settings, int32_t noteCodePreArp,
+@@ -527,7 +527,7 @@ void Arpeggiator::noteOff(ArpeggiatorSettings* settings, int32_t noteCodePreArp,
  				}
  			}
  
@@ -1812,7 +1812,7 @@ index adb338ccc..0e098dd73 100644
  				// If it was ratcheting but it reached the last note in the ratchet or play was stopped
  				// then we can reset the ratchet temp values in advance
  				resetRatchet();
-@@ -616,6 +616,10 @@ bool Arpeggiator::hasPendingNotes(ArpeggiatorSettings* settings) {
+@@ -628,6 +628,10 @@ bool Arpeggiator::hasPendingNotes(ArpeggiatorSettings* settings) {
  	return false;
  }
  
@@ -1823,7 +1823,7 @@ index adb338ccc..0e098dd73 100644
  void ArpeggiatorBase::switchAnyNoteOff(ArpReturnInstruction* instruction) {
  	if (gateCurrentlyActive) {
  		// Schedule any glided note to be turned off
-@@ -1883,7 +1887,7 @@ void ArpeggiatorBase::render(ArpeggiatorSettings* settings, ArpReturnInstruction
+@@ -1895,7 +1899,7 @@ void ArpeggiatorBase::render(ArpeggiatorSettings* settings, ArpReturnInstruction
  	}
  
  	uint32_t maxGate = 1 << 24;
@@ -1832,7 +1832,7 @@ index adb338ccc..0e098dd73 100644
  
  	// A ratchet lasting several steps goes on into its next step here when not synced (synced, the clock's tick does
  	// it)
-@@ -1982,14 +1986,7 @@ int32_t ArpeggiatorBase::doTickForward(ArpeggiatorSettings* settings, ArpReturnI
+@@ -1994,14 +1998,7 @@ int32_t ArpeggiatorBase::doTickForward(ArpeggiatorSettings* settings, ArpReturnI
  	if (settings->mode == ArpMode::OFF || (settings->syncLevel == 0u)) {
  		return 2147483647;
  	}
@@ -1848,7 +1848,7 @@ index adb338ccc..0e098dd73 100644
  
  	int32_t howFarIntoPeriod = clipCurrentPos % ticksPerPeriod;
  
-@@ -2036,6 +2033,17 @@ int32_t ArpeggiatorBase::doTickForward(ArpeggiatorSettings* settings, ArpReturnI
+@@ -2048,6 +2045,17 @@ int32_t ArpeggiatorBase::doTickForward(ArpeggiatorSettings* settings, ArpReturnI
  	                         // what its name says.
  }
  

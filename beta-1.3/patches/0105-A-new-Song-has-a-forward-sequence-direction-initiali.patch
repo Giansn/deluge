@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 12 Nov 2026 08:57:43 +0000
-Subject: [PATCH 16/36] A new Song has a forward sequence direction: initialize
+Subject: [PATCH 15/30] A new Song has a forward sequence direction: initialize
  TimelineCounter::sequenceDirectionMode
 
 TimelineCounter::sequenceDirectionMode was never initialized; Clip sets it, the Song (the other
@@ -29,3 +29,6 @@ index ce3663fed..89800cf4f 100644
 +	// reused memory could have a reverse or ping-pong mode (#5094 initialized currentlyPlayingReversed only)
 +	SequenceDirection sequenceDirectionMode{SequenceDirection::FORWARD};
  };
+-- 
+2.43.0
+

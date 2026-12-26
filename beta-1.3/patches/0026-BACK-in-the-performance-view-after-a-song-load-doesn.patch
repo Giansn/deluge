@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 2 Oct 2026 10:48:20 +0000
-Subject: [PATCH 33/36] BACK in the performance view after a song load doesn't
+Subject: [PATCH 28/30] BACK in the performance view after a song load doesn't
  close a UI that isn't open: no crash
 
 The performance view's editing modes (SHIFT + KEYBOARD, or the sound editor's
@@ -25,7 +25,7 @@ asks to close a UI that isn't open.
  2 files changed, 17 insertions(+), 1 deletion(-)
 
 diff --git a/src/deluge/gui/ui/ui.cpp b/src/deluge/gui/ui/ui.cpp
-index 247cc854e..cd77bbb15 100644
+index 899478f94..690bb3ce2 100644
 --- a/src/deluge/gui/ui/ui.cpp
 +++ b/src/deluge/gui/ui/ui.cpp
 @@ -177,8 +177,16 @@ UI* getUIUpOneLevel(int32_t numLevelsUp) {
@@ -65,3 +65,6 @@ index 86f92cc3f..09a934396 100644
  	if (playbackHandler.playbackState && currentPlaybackMode == &arrangement) {
  		PadLEDs::skipGreyoutFade();
  	}
+-- 
+2.43.0
+

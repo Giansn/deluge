@@ -149,8 +149,7 @@ def run_case(a, name, fails, report):
         # (2) FREEZE, as the user gets there: the clip current, the sound editor on the item, SELECT twice
         emu.uc.mem_write(song + o_cur, struct.pack("<I", clip))
         editor = sym["soundEditor"]
-        rig.action("sound editor", sym["_ZN11SoundEditor5setupEP4ClipPK8MenuIteml"], editor, clip,
-                   sym["arp_freeze_menu"], 0)
+        rig.sound_editor_setup(clip, sym["arp_freeze_menu"])
         rig.action("open", sym["_Z6openUIP2UI"], editor)
         rig.tm(0.2, "editor open")
         n = len(rig.popups)

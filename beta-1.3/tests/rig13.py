@@ -117,6 +117,22 @@ class Rig13(su.Rig):
         self.swaps = []
         self.arms = []
 
+    def sound_editor_setup(self, clip, item):
+        """SoundEditor::setup(clip, item, 0), as an action. Since v1.3.1 it takes a fourth argument, what a kit's menu
+        edits (KitTarget, FROM_AFFECT_ENTIRE by default): the fifth in a member function's call, on the stack."""
+        old = "_ZN11SoundEditor5setupEP4ClipPK8MenuIteml"
+        by_name, editor = self.emu.sym.by_name, self.emu.sym["soundEditor"]
+        if old in by_name:
+            return self.action("sound editor", self.emu.sym[old], editor, clip, item, 0)
+        top = se.PROGRAM_STACK_TOP  # The end of the RAM: Emulator.call() starts there, so there is no word above it
+        se.PROGRAM_STACK_TOP = top - 8
+        self.emu.uc.mem_write(top - 8, bytes(8))
+        try:
+            return self.action("sound editor", self.emu.sym["_ZN11SoundEditor5setupEP4ClipPK8MenuItemlNS_9KitTargetE"],
+                               editor, clip, item, 0)
+        finally:
+            se.PROGRAM_STACK_TOP = top
+
     def playing(self):
         """PlaybackHandler::playbackState (its offset from the debug info: 20 in v1.3, 16 in 1.2.1)."""
         if not hasattr(self, "_playback_state_off"):

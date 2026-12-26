@@ -77,10 +77,10 @@ index dce38727b..4311308d9 100644
  	p = 31;
  	addRepeatingTask(&(PIC::flush), p++, 0.001, 0.001, 0.02, "PIC flush", RESOURCE_NONE);
 diff --git a/src/deluge/gui/l10n/english.json b/src/deluge/gui/l10n/english.json
-index cbaab814b..f817c0d9b 100644
+index 506af22e8..9cec7222c 100644
 --- a/src/deluge/gui/l10n/english.json
 +++ b/src/deluge/gui/l10n/english.json
-@@ -1017,6 +1017,8 @@
+@@ -1020,6 +1020,8 @@
      "STRING_FOR_BOUNCE_SOFTER": "Fade",
      "STRING_FOR_BOUNCE_LOUDER": "Rise",
      "STRING_FOR_ROLL": "Roll",
@@ -91,10 +91,10 @@ index cbaab814b..f817c0d9b 100644
    }
  }
 diff --git a/src/deluge/gui/l10n/g_english.cpp b/src/deluge/gui/l10n/g_english.cpp
-index 6353111b6..073009dd9 100644
+index aea8fdcdf..c8a3ca9a7 100644
 --- a/src/deluge/gui/l10n/g_english.cpp
 +++ b/src/deluge/gui/l10n/g_english.cpp
-@@ -1031,6 +1031,8 @@ PLACE_SDRAM_DATA Language english{
+@@ -1034,6 +1034,8 @@ PLACE_SDRAM_DATA Language english{
          {STRING_FOR_BOUNCE_LOUDER, "Rise"},
          {STRING_FOR_ROLL, "Roll"},
          {STRING_FOR_BALL, "Ball"},
@@ -104,10 +104,10 @@ index 6353111b6..073009dd9 100644
  };
  } // namespace deluge::l10n::built_in
 diff --git a/src/deluge/gui/l10n/g_seven_segment.cpp b/src/deluge/gui/l10n/g_seven_segment.cpp
-index e0acc3899..cbacd4695 100644
+index 181ebe17d..aca07f070 100644
 --- a/src/deluge/gui/l10n/g_seven_segment.cpp
 +++ b/src/deluge/gui/l10n/g_seven_segment.cpp
-@@ -576,6 +576,8 @@ PLACE_SDRAM_DATA Language seven_segment{
+@@ -579,6 +579,8 @@ PLACE_SDRAM_DATA Language seven_segment{
          {STRING_FOR_BOUNCE_LOUDER, "RISE"},
          {STRING_FOR_ROLL, "ROLL"},
          {STRING_FOR_BALL, "BALL"},
@@ -117,10 +117,10 @@ index e0acc3899..cbacd4695 100644
      &built_in::english,
  };
 diff --git a/src/deluge/gui/l10n/seven_segment.json b/src/deluge/gui/l10n/seven_segment.json
-index 6375189ca..9d9052b78 100644
+index 6da943122..de820bccf 100644
 --- a/src/deluge/gui/l10n/seven_segment.json
 +++ b/src/deluge/gui/l10n/seven_segment.json
-@@ -619,6 +619,8 @@
+@@ -622,6 +622,8 @@
          "STRING_FOR_BOUNCE_SOFTER": "FADE",
          "STRING_FOR_BOUNCE_LOUDER": "RISE",
          "STRING_FOR_ROLL": "ROLL",
@@ -131,10 +131,10 @@ index 6375189ca..9d9052b78 100644
      }
  }
 diff --git a/src/deluge/gui/l10n/strings.h b/src/deluge/gui/l10n/strings.h
-index 20d7e57c5..44fe73e2e 100644
+index 29b812cd3..274287551 100644
 --- a/src/deluge/gui/l10n/strings.h
 +++ b/src/deluge/gui/l10n/strings.h
-@@ -1164,6 +1164,9 @@ enum class String : size_t {
+@@ -1167,6 +1167,9 @@ enum class String : size_t {
  	STRING_FOR_BOUNCE_LOUDER,
  	STRING_FOR_ROLL,
  	STRING_FOR_BALL,
@@ -189,7 +189,7 @@ index 000000000..72c2ea90b
 +};
 +} // namespace deluge::gui::menu_item
 diff --git a/src/deluge/gui/ui/menus.cpp b/src/deluge/gui/ui/menus.cpp
-index 20b19701b..27c663eda 100644
+index d76707ad3..1a5ecf20d 100644
 --- a/src/deluge/gui/ui/menus.cpp
 +++ b/src/deluge/gui/ui/menus.cpp
 @@ -39,6 +39,7 @@
@@ -200,7 +200,7 @@ index 20b19701b..27c663eda 100644
  #include "gui/menu_item/cv/cv2Mapping.h"
  #include "gui/menu_item/cv/selection.h"
  #include "gui/menu_item/cv/submenu.h"
-@@ -1925,6 +1926,10 @@ PLACE_SDRAM_BSS menu_item::Submenu soundEditorRootMenuKitGlobalFX{
+@@ -1928,6 +1929,10 @@ PLACE_SDRAM_BSS menu_item::Submenu soundEditorRootMenuKitGlobalFX{
      },
  };
  
@@ -211,7 +211,7 @@ index 20b19701b..27c663eda 100644
  // Root Menu
  PLACE_SDRAM_BSS Submenu settingsRootMenu{
      STRING_FOR_SETTINGS,
-@@ -1942,6 +1947,7 @@ PLACE_SDRAM_BSS Submenu settingsRootMenu{
+@@ -1945,6 +1950,7 @@ PLACE_SDRAM_BSS Submenu settingsRootMenu{
          &runtimeFeatureSettingsMenu,
          &batteryLevelMenu,
          &voiceUsageMenu,
@@ -375,7 +375,7 @@ index a39f698ae..65a556207 100644
  protected:
  	std::array<RuntimeFeatureSetting, RuntimeFeatureSettingType::MaxElement> settings = {};
 diff --git a/src/deluge/processing/engines/audio_engine.cpp b/src/deluge/processing/engines/audio_engine.cpp
-index 818e72233..8c3061757 100644
+index abac07a7d..4a19b1f57 100644
 --- a/src/deluge/processing/engines/audio_engine.cpp
 +++ b/src/deluge/processing/engines/audio_engine.cpp
 @@ -48,6 +48,7 @@
@@ -416,7 +416,7 @@ index 818e72233..8c3061757 100644
  		D_PRINTLN("force released 1 voice.  numSamples:  %d. Voices left: %d. Audio clips left: %d", num_samples,
  		          getNumVoices(), getNumAudio());
  	}
-@@ -1219,6 +1229,17 @@ void routine() {
+@@ -1222,6 +1232,17 @@ void routine() {
  
  	audioRoutineLocked = true;
  
@@ -434,7 +434,7 @@ index 818e72233..8c3061757 100644
  	numRoutines = 0;
  	if (!stemExport.processStarted || (stemExport.processStarted && !stemExport.renderOffline)) {
  		while (doSomeOutputting() && numRoutines < 2) {
-@@ -1289,6 +1310,9 @@ void routine() {
+@@ -1292,6 +1313,9 @@ void routine() {
  			}
  		}
  	}

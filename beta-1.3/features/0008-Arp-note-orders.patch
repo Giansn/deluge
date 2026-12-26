@@ -1,4 +1,4 @@
-From 357bfcab653b1a86a3130ee4d59445f0d1e0abbd Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Sat, 21 Nov 2026 00:42:29 +0000
 Subject: [PATCH] Arp: five fixed note orders, Converge, Diverge, Up & Down
@@ -55,10 +55,10 @@ index 1e72b4dc5..c14e8db4d 100644
  enum class ArpOctaveMode {
  	UP,
 diff --git a/src/deluge/gui/l10n/english.json b/src/deluge/gui/l10n/english.json
-index 3f9ed3315..1d07f61f6 100644
+index 6872196c0..2fe904d88 100644
 --- a/src/deluge/gui/l10n/english.json
 +++ b/src/deluge/gui/l10n/english.json
-@@ -1037,6 +1037,11 @@
+@@ -1040,6 +1040,11 @@
      "STRING_FOR_CANT_FREEZE_ARP_TOO_MANY_NOTES": "Can't freeze: too many notes",
      "STRING_FOR_CANT_FREEZE_ARP_MUTED_ROW": "Can't freeze: a muted row is in the way",
      "STRING_FOR_CANT_FREEZE_ARP_UNFROZEN_ROW": "Can't freeze: arp plays a row not in the kit arp",
@@ -72,10 +72,10 @@ index 3f9ed3315..1d07f61f6 100644
    }
  }
 diff --git a/src/deluge/gui/l10n/g_english.cpp b/src/deluge/gui/l10n/g_english.cpp
-index 429eb82c1..c70f75e88 100644
+index 865c3d7fd..06c09d476 100644
 --- a/src/deluge/gui/l10n/g_english.cpp
 +++ b/src/deluge/gui/l10n/g_english.cpp
-@@ -1051,6 +1051,11 @@ PLACE_SDRAM_DATA Language english{
+@@ -1054,6 +1054,11 @@ PLACE_SDRAM_DATA Language english{
          {STRING_FOR_CANT_FREEZE_ARP_MUTED_ROW, "Can't freeze: a muted row is in the way"},
          {STRING_FOR_CANT_FREEZE_ARP_UNFROZEN_ROW, "Can't freeze: arp plays a row not in the kit arp"},
          {STRING_FOR_CANT_FREEZE_ARP_AUTOMATION, "Can't freeze: automation in the way"},
@@ -88,10 +88,10 @@ index 429eb82c1..c70f75e88 100644
  };
  } // namespace deluge::l10n::built_in
 diff --git a/src/deluge/gui/l10n/g_seven_segment.cpp b/src/deluge/gui/l10n/g_seven_segment.cpp
-index 393411fd1..e1358ec06 100644
+index b49b34990..36a94a348 100644
 --- a/src/deluge/gui/l10n/g_seven_segment.cpp
 +++ b/src/deluge/gui/l10n/g_seven_segment.cpp
-@@ -594,6 +594,11 @@ PLACE_SDRAM_DATA Language seven_segment{
+@@ -597,6 +597,11 @@ PLACE_SDRAM_DATA Language seven_segment{
          {STRING_FOR_CANT_FREEZE_ARP_MUTED_ROW, "MUTE"},
          {STRING_FOR_CANT_FREEZE_ARP_UNFROZEN_ROW, "ROW"},
          {STRING_FOR_CANT_FREEZE_ARP_AUTOMATION, "AUTO"},
@@ -104,10 +104,10 @@ index 393411fd1..e1358ec06 100644
      &built_in::english,
  };
 diff --git a/src/deluge/gui/l10n/seven_segment.json b/src/deluge/gui/l10n/seven_segment.json
-index a9acbec1f..4f300ca56 100644
+index 9bf8dfaa9..0f9113a79 100644
 --- a/src/deluge/gui/l10n/seven_segment.json
 +++ b/src/deluge/gui/l10n/seven_segment.json
-@@ -637,6 +637,11 @@
+@@ -640,6 +640,11 @@
          "STRING_FOR_CANT_FREEZE_ARP_TOO_MANY_NOTES": "FULL",
          "STRING_FOR_CANT_FREEZE_ARP_MUTED_ROW": "MUTE",
          "STRING_FOR_CANT_FREEZE_ARP_UNFROZEN_ROW": "ROW",
@@ -121,10 +121,10 @@ index a9acbec1f..4f300ca56 100644
      }
  }
 diff --git a/src/deluge/gui/l10n/strings.h b/src/deluge/gui/l10n/strings.h
-index e9ca34172..f52dfab6c 100644
+index e4fcfb0d0..30f5fcc99 100644
 --- a/src/deluge/gui/l10n/strings.h
 +++ b/src/deluge/gui/l10n/strings.h
-@@ -1186,6 +1186,12 @@ enum class String : size_t {
+@@ -1189,6 +1189,12 @@ enum class String : size_t {
  	STRING_FOR_CANT_FREEZE_ARP_MUTED_ROW,
  	STRING_FOR_CANT_FREEZE_ARP_UNFROZEN_ROW,
  	STRING_FOR_CANT_FREEZE_ARP_AUTOMATION,
@@ -287,7 +287,7 @@ index 000000000..4fb9d5d41
 +
 +} // namespace arp_note_order
 diff --git a/src/deluge/modulation/arpeggiator.cpp b/src/deluge/modulation/arpeggiator.cpp
-index 0e098dd73..06c70e41f 100644
+index 1465e2f27..7dd0954df 100644
 --- a/src/deluge/modulation/arpeggiator.cpp
 +++ b/src/deluge/modulation/arpeggiator.cpp
 @@ -16,6 +16,7 @@
@@ -298,7 +298,7 @@ index 0e098dd73..06c70e41f 100644
  #include "definitions_cxx.hpp"
  #include "gui/menu_item/value_scaling.h"
  #include "model/model_stack.h"
-@@ -1469,6 +1470,15 @@ void ArpeggiatorBase::calculateNextNoteAndOrOctave(ArpeggiatorSettings* settings
+@@ -1481,6 +1482,15 @@ void ArpeggiatorBase::calculateNextNoteAndOrOctave(ArpeggiatorSettings* settings
  				changeOctave = true;
  			}
  		}
@@ -314,7 +314,7 @@ index 0e098dd73..06c70e41f 100644
  		else {
  			// TODO do here the walk
  			if (noteMode == ArpNoteMode::WALK1 || noteMode == ArpNoteMode::WALK2 || noteMode == ArpNoteMode::WALK3) {
-@@ -1623,6 +1633,12 @@ void ArpeggiatorBase::setInitialNoteAndOctave(ArpeggiatorSettings* settings, uin
+@@ -1635,6 +1645,12 @@ void ArpeggiatorBase::setInitialNoteAndOctave(ArpeggiatorSettings* settings, uin
  		whichNoteCurrentlyOnPostArp = numActiveNotes - 1;
  		currentDirection = -1;
  	}

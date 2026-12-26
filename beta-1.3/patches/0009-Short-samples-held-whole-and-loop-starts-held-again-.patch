@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 1 Oct 2026 16:24:21 +0000
-Subject: [PATCH 06/36] Short samples held whole and loop starts held again:
+Subject: [PATCH 06/30] Short samples held whole and loop starts held again:
  the cluster caching of #4952 corrected
 
 #4952 (30 September) meant to keep samples that fit in ten clusters in RAM whole, but:
@@ -63,3 +63,6 @@ index 4ff0f32af..37443f23e 100644
  
  		claimClusterReasonsForMarker(clustersForLoopStart, nextClusterStartByte, playDirection, clusterLoadInstruction,
  		                             kMaxNumClustersLoadedAhead);
+-- 
+2.43.0
+

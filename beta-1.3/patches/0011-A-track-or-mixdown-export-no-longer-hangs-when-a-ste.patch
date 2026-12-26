@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 1 Oct 2026 18:19:34 +0000
-Subject: [PATCH 08/36] A track or mixdown export no longer hangs when a stem's
+Subject: [PATCH 08/30] A track or mixdown export no longer hangs when a stem's
  recording is aborted (#4471, #4639)
 
 When RAM runs short while a stem is recorded (SampleRecorder::createNextCluster() fails; offline
@@ -46,3 +46,6 @@ index 9164a223a..7b3fdec95 100644
  
  		if (playbackHandler.stopOutputRecordingAtLoopEnd && audioRecorder.isCurrentlyResampling()) {
  			audioRecorder.endRecordingSoon();
+-- 
+2.43.0
+

@@ -1,4 +1,4 @@
-From d2443d22120020d8c6ad9793e41c38b4d5d762b5 Mon Sep 17 00:00:00 2001
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Wed, 18 Nov 2026 21:53:56 +0000
 Subject: [PATCH] USB audio from mastertune: the Deluge's output as a USB audio
@@ -290,10 +290,10 @@ index cffde71b4..1b9fd88e9 100644
  	    runtimeFeatureSettings.isOn(RuntimeFeatureSettingType::RoundedCorners);
  	MIDIDeviceManager::readDevicesFromFile();
 diff --git a/src/deluge/gui/l10n/english.json b/src/deluge/gui/l10n/english.json
-index baff73285..914b5629a 100644
+index 212d15838..8f00378fb 100644
 --- a/src/deluge/gui/l10n/english.json
 +++ b/src/deluge/gui/l10n/english.json
-@@ -1023,6 +1023,9 @@
+@@ -1026,6 +1026,9 @@
      "STRING_FOR_TUNING": "Tuning",
      "STRING_FOR_MASTER_TUNE": "Master tune (Hz)",
      "STRING_FOR_SCAN": "Scan: note, BPM, key",
@@ -305,10 +305,10 @@ index baff73285..914b5629a 100644
    }
  }
 diff --git a/src/deluge/gui/l10n/g_english.cpp b/src/deluge/gui/l10n/g_english.cpp
-index 95129db2e..41c909342 100644
+index 2f7e4949a..44b54f563 100644
 --- a/src/deluge/gui/l10n/g_english.cpp
 +++ b/src/deluge/gui/l10n/g_english.cpp
-@@ -1037,6 +1037,9 @@ PLACE_SDRAM_DATA Language english{
+@@ -1040,6 +1040,9 @@ PLACE_SDRAM_DATA Language english{
          {STRING_FOR_MASTER_TUNE, "Master tune (Hz)"},
          {STRING_FOR_SCAN, "Scan: note, BPM, key"},
          {STRING_FOR_DJ_FILTER, "DJ"},
@@ -319,10 +319,10 @@ index 95129db2e..41c909342 100644
  };
  } // namespace deluge::l10n::built_in
 diff --git a/src/deluge/gui/l10n/g_seven_segment.cpp b/src/deluge/gui/l10n/g_seven_segment.cpp
-index 4760a5e33..1e675de0e 100644
+index d255d5cca..b46605536 100644
 --- a/src/deluge/gui/l10n/g_seven_segment.cpp
 +++ b/src/deluge/gui/l10n/g_seven_segment.cpp
-@@ -582,6 +582,9 @@ PLACE_SDRAM_DATA Language seven_segment{
+@@ -585,6 +585,9 @@ PLACE_SDRAM_DATA Language seven_segment{
          {STRING_FOR_MASTER_TUNE, "MTUN"},
          {STRING_FOR_SCAN, "SCAN"},
          {STRING_FOR_DJ_FILTER, "DJ"},
@@ -333,10 +333,10 @@ index 4760a5e33..1e675de0e 100644
      &built_in::english,
  };
 diff --git a/src/deluge/gui/l10n/seven_segment.json b/src/deluge/gui/l10n/seven_segment.json
-index ef3cfb2c9..63f50ac69 100644
+index bcb7deb26..75ed9a162 100644
 --- a/src/deluge/gui/l10n/seven_segment.json
 +++ b/src/deluge/gui/l10n/seven_segment.json
-@@ -625,6 +625,9 @@
+@@ -628,6 +628,9 @@
          "STRING_FOR_TUNING": "TUNE",
          "STRING_FOR_MASTER_TUNE": "MTUN",
          "STRING_FOR_SCAN": "SCAN",
@@ -348,10 +348,10 @@ index ef3cfb2c9..63f50ac69 100644
      }
  }
 diff --git a/src/deluge/gui/l10n/strings.h b/src/deluge/gui/l10n/strings.h
-index 6c520be4f..137a691c4 100644
+index 01c126122..cfa50df57 100644
 --- a/src/deluge/gui/l10n/strings.h
 +++ b/src/deluge/gui/l10n/strings.h
-@@ -1171,6 +1171,9 @@ enum class String : size_t {
+@@ -1174,6 +1174,9 @@ enum class String : size_t {
  	STRING_FOR_MASTER_TUNE,
  	STRING_FOR_SCAN, // mastertune: Settings > Tuning > Scan
  	STRING_FOR_DJ_FILTER, // mastertune: the song's filter type DJ
@@ -1408,7 +1408,7 @@ index 65a556207..df13771fc 100644
  };
  
 diff --git a/src/deluge/processing/engines/audio_engine.cpp b/src/deluge/processing/engines/audio_engine.cpp
-index 995f3e858..a0353d9b3 100644
+index f64e7de33..1cabae634 100644
 --- a/src/deluge/processing/engines/audio_engine.cpp
 +++ b/src/deluge/processing/engines/audio_engine.cpp
 @@ -38,6 +38,7 @@
@@ -1419,7 +1419,7 @@ index 995f3e858..a0353d9b3 100644
  #include "memory/general_memory_allocator.h"
  #include "model/instrument/kit.h"
  #include "model/mod_controllable/mod_controllable_audio.h"
-@@ -1439,6 +1440,12 @@ bool doSomeOutputting() {
+@@ -1442,6 +1443,12 @@ bool doSomeOutputting() {
  
  	if (numSamplesOutputted) {
  

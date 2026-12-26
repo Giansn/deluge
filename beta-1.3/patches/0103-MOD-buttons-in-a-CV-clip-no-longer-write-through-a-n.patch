@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 1 Oct 2026 19:10:24 +0000
-Subject: [PATCH 15/36] MOD buttons in a CV clip no longer write through a null
+Subject: [PATCH 14/30] MOD buttons in a CV clip no longer write through a null
  pointer
 
 View::modButtonAction() stored the pressed MOD button in
@@ -23,10 +23,10 @@ synth clip MOD3 still sets the mode to 3.
  1 file changed, 8 insertions(+), 5 deletions(-)
 
 diff --git a/src/deluge/gui/views/view.cpp b/src/deluge/gui/views/view.cpp
-index 1a20da07c..15ed0e802 100644
+index 24644d5db..b57bb3a7e 100644
 --- a/src/deluge/gui/views/view.cpp
 +++ b/src/deluge/gui/views/view.cpp
-@@ -1536,7 +1536,7 @@ void View::modButtonAction(uint8_t whichButton, bool on) {
+@@ -1542,7 +1542,7 @@ void View::modButtonAction(uint8_t whichButton, bool on) {
  				// view
  				if (!rootUIIsClipMinderScreen()) {
  					// are we pressing the same button that is currently selected
@@ -35,7 +35,7 @@ index 1a20da07c..15ed0e802 100644
  						// you just pressed the volume mod button and it was already selected previously
  						// toggle displaying VU Meter on / off
  						if (whichButton == 0) {
-@@ -1550,8 +1550,12 @@ void View::modButtonAction(uint8_t whichButton, bool on) {
+@@ -1556,8 +1556,12 @@ void View::modButtonAction(uint8_t whichButton, bool on) {
  				}
  
  				// change the button selection before calling mod button action so that mod button action
@@ -50,7 +50,7 @@ index 1a20da07c..15ed0e802 100644
  
  				activeModControllableModelStack.modControllable->modButtonAction(
  				    whichButton, true, (ParamManagerForTimeline*)activeModControllableModelStack.paramManager);
-@@ -1779,8 +1783,7 @@ bool View::potentiallyRenderVUMeter(RGB image[][kDisplayWidth + kSideBarWidth])
+@@ -1785,8 +1789,7 @@ bool View::potentiallyRenderVUMeter(RGB image[][kDisplayWidth + kSideBarWidth])
  	// 2) we've pressed a clip while vu meter was active
  	// then let's continue to render VU meter
  	if (displayVUMeter
@@ -60,3 +60,6 @@ index 1a20da07c..15ed0e802 100644
  	        || (isClipContext() && renderedVUMeter))) {
  		PadLEDs::renderingLock = true;
  
+-- 
+2.43.0
+

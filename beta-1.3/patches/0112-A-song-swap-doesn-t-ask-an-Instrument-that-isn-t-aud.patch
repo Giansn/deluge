@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 2 Oct 2026 03:37:24 +0000
-Subject: [PATCH 28/36] A song swap doesn't ask an Instrument that isn't
+Subject: [PATCH 24/30] A song swap doesn't ask an Instrument that isn't
  auditioning for its ParamManager
 
 Song::stopAllAuditioning() calls stopAnyAuditioning() for every Output of
@@ -54,3 +54,6 @@ index 1d2ba3e96..f65251ac9 100644
  	earlyNotes.clear(); // This is fine, though in a perfect world we'd prefer to just mark the notes as no
  	                    // longer active
  	if (activeClip) {
+-- 
+2.43.0
+

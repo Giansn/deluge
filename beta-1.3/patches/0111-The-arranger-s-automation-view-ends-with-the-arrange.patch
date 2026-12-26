@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 2 Oct 2026 00:19:50 +0000
-Subject: [PATCH 23/36] The arranger's automation view ends with the arranger:
+Subject: [PATCH 19/30] The arranger's automation view ends with the arranger:
  a song load or a clip view resets it
 
 automationView.onArrangerView was set when CLIP opened the arranger's
@@ -59,7 +59,7 @@ index 3b9089ec8..eb306d26d 100644
  	openedInBackground();
  	return true;
 diff --git a/src/deluge/gui/views/audio_clip_view.cpp b/src/deluge/gui/views/audio_clip_view.cpp
-index 4cad5cfdb..56551dba2 100644
+index 91c52ad07..e67abed7d 100644
 --- a/src/deluge/gui/views/audio_clip_view.cpp
 +++ b/src/deluge/gui/views/audio_clip_view.cpp
 @@ -67,6 +67,10 @@ inline Sample* getSample() {
@@ -74,7 +74,7 @@ index 4cad5cfdb..56551dba2 100644
  	uiNeedsRendering(this);
  
 diff --git a/src/deluge/gui/views/instrument_clip_view.cpp b/src/deluge/gui/views/instrument_clip_view.cpp
-index 51ed59b72..cdd9ddbb5 100644
+index 563551667..adaa0fece 100644
 --- a/src/deluge/gui/views/instrument_clip_view.cpp
 +++ b/src/deluge/gui/views/instrument_clip_view.cpp
 @@ -126,6 +126,9 @@ InstrumentClipView::InstrumentClipView() : numEditPadPresses(0) {
@@ -88,7 +88,7 @@ index 51ed59b72..cdd9ddbb5 100644
  	openedInBackground();
  
 diff --git a/src/deluge/gui/views/session_view.cpp b/src/deluge/gui/views/session_view.cpp
-index bc25237b9..1fd9eb665 100644
+index 22c23df07..43f8f41f2 100644
 --- a/src/deluge/gui/views/session_view.cpp
 +++ b/src/deluge/gui/views/session_view.cpp
 @@ -147,6 +147,10 @@ bool SessionView::getGreyoutColsAndRows(uint32_t* cols, uint32_t* rows) {
@@ -102,3 +102,6 @@ index bc25237b9..1fd9eb665 100644
  	if (playbackHandler.playbackState && currentPlaybackMode == &arrangement) {
  		PadLEDs::skipGreyoutFade();
  	}
+-- 
+2.43.0
+

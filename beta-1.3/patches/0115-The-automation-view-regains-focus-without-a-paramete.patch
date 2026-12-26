@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 2 Oct 2026 08:41:52 +0000
-Subject: [PATCH 32/36] The automation view regains focus without a parameter
+Subject: [PATCH 27/30] The automation view regains focus without a parameter
  its Clip's new type lacks: no E411 after CV in the instrument browser
 
 A synth Clip's automation view with a patched parameter selected opens the
@@ -34,10 +34,10 @@ no parameter selected (before: E411).
  1 file changed, 23 insertions(+)
 
 diff --git a/src/deluge/gui/views/automation_view.cpp b/src/deluge/gui/views/automation_view.cpp
-index 62a5fa674..cada62c57 100644
+index ad88e1e6f..3878c6fe6 100644
 --- a/src/deluge/gui/views/automation_view.cpp
 +++ b/src/deluge/gui/views/automation_view.cpp
-@@ -487,6 +487,17 @@ void AutomationView::focusRegained() {
+@@ -494,6 +494,17 @@ void AutomationView::focusRegained() {
  			view.setActiveModControllableTimelineCounter(clip);
  		}
  		else {
@@ -55,7 +55,7 @@ index 62a5fa674..cada62c57 100644
  			// check if patch cable previously selected is still valid
  			// if not we'll reset parameter selection and go back to overview
  			if (clip->lastSelectedParamKind == params::Kind::PATCH_CABLE) {
-@@ -511,6 +522,13 @@ void AutomationView::focusRegained() {
+@@ -518,6 +529,13 @@ void AutomationView::focusRegained() {
  			instrumentClipView.auditioningSilently = false; // Necessary?
  			InstrumentClipMinder::focusRegained();
  			instrumentClipView.setLedStates();
@@ -69,7 +69,7 @@ index 62a5fa674..cada62c57 100644
  		}
  	}
  
-@@ -1992,6 +2010,7 @@ void AutomationView::handleParameterSelection(Clip* clip, Output* output, Output
+@@ -2039,6 +2057,7 @@ void AutomationView::handleParameterSelection(Clip* clip, Output* output, Output
  	else {
  		clip->lastSelectedParamShortcutX = xDisplay;
  		clip->lastSelectedParamShortcutY = yDisplay;
@@ -77,7 +77,7 @@ index 62a5fa674..cada62c57 100644
  	}
  
  	resetParameterShortcutBlinking();
-@@ -2663,6 +2682,10 @@ void AutomationView::selectEncoderAction(int8_t offset) {
+@@ -2720,6 +2739,10 @@ void AutomationView::selectEncoderAction(int8_t offset) {
  		return;
  	}
  
@@ -88,3 +88,6 @@ index 62a5fa674..cada62c57 100644
  	// update name on display, the LED mod indicators, and refresh the grid
  	lastPadSelectedKnobPos = kNoSelection;
  	if (multiPadPressSelected && padSelectionOn) {
+-- 
+2.43.0
+

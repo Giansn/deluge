@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 1 Oct 2026 18:19:34 +0000
-Subject: [PATCH 09/36] An aborted stem recording no longer leaves a broken
+Subject: [PATCH 09/30] An aborted stem recording no longer leaves a broken
  5-second file (audio export docs: "only 5 seconds of audio")
 
 SampleRecorder::abort() (no RAM for the next cluster: createNextCluster() failed) only marks the recorder
@@ -50,3 +50,6 @@ index 31abbb7f8..cf165f17d 100644
  		// If recording has finished...
  		if (recorder->status >= RecorderStatus::COMPLETE || recorder->hadCardError) {
  
+-- 
+2.43.0
+

@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Thu, 1 Oct 2026 14:02:56 +0000
-Subject: [PATCH 01/36] Undo keeps every note still in a scale-mode clip in the
+Subject: [PATCH 01/30] Undo keeps every note still in a scale-mode clip in the
  scale (SM01)
 
 An undo set the scale back to the action's snapshot, but a note the action didn't add
@@ -23,10 +23,10 @@ SM01; now the rule holds at every step and SHIFT+SCALE changes the scale.
  2 files changed, 19 insertions(+)
 
 diff --git a/src/deluge/model/action/action_logger.cpp b/src/deluge/model/action/action_logger.cpp
-index f08ff964a..a15ac0b7a 100644
+index 10a4dade3..6eca6276f 100644
 --- a/src/deluge/model/action/action_logger.cpp
 +++ b/src/deluge/model/action/action_logger.cpp
-@@ -608,6 +608,18 @@ currentClipSwitchedOver:
+@@ -646,6 +646,18 @@ currentClipSwitchedOver:
  
  	Error error = action->revert(time, modelStack);
  
@@ -46,7 +46,7 @@ index f08ff964a..a15ac0b7a 100644
  	if (whichAnimation == Animation::ENTER_KEYBOARD_VIEW) {
  		changeRootUI(&keyboardScreen);
 diff --git a/src/deluge/model/song/song.cpp b/src/deluge/model/song/song.cpp
-index d935c3c5f..0370022f6 100644
+index fc3d01b4b..23fe0f60a 100644
 --- a/src/deluge/model/song/song.cpp
 +++ b/src/deluge/model/song/song.cpp
 @@ -3073,6 +3073,13 @@ bool Song::setScaleNotes(NoteSet newScaleNotes) {
@@ -63,3 +63,6 @@ index d935c3c5f..0370022f6 100644
  	ScaleChange changes;
  	scaleMapper.computeChangeFrom(notesWithinOctavePresent, key.modeNotes, newScaleNotes, changes);
  
+-- 
+2.43.0
+

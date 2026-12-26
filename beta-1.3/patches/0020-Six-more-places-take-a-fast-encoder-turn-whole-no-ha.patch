@@ -1,7 +1,7 @@
 From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
 From: Claude <noreply@anthropic.com>
 Date: Fri, 2 Oct 2026 03:36:00 +0000
-Subject: [PATCH 25/36] Seven more places take a fast encoder turn whole: no
+Subject: [PATCH 21/30] Six more places take a fast encoder turn whole: no
  hang, stuck note or value out of range
 
 Since the encoder overhaul (#4529) the select, horizontal and vertical
@@ -15,8 +15,6 @@ some views):
   swaps with its neighbour only, so a scroll of more than one row left it
   away from the held audition pad (whose release then ended another row's
   audition: a stuck note); now one row per detent
-- AutomationView::getNextSelectedParamArrayPosition(): numParams + offset
-  went below 0 for a turn longer than the list (a read before the array)
 - Slicer::selectEncoderAction(): numClips stepped past 257 or 1 (0 slices, a
   division by zero, or more than 256)
 - DxParam::horizontalEncoderAction() with SHIFT: stepping by the whole offset
@@ -25,15 +23,17 @@ some views):
   around
 - SampleMarkerEditor::selectEncoderAction(): a marker could jump past its
   neighbour (start past end, loop start past loop end)
+
+v1.3.1 wraps the seventh, the automation view's parameter list
+(getNextSelectedParamArrayPosition()), itself.
 ---
  src/deluge/gui/menu_item/dx/param.cpp         | 26 +++++++++++++------
  .../gui/ui/keyboard/keyboard_screen.cpp       |  4 ++-
  src/deluge/gui/ui/sample_marker_editor.cpp    |  5 ++--
  src/deluge/gui/ui/slicer.cpp                  | 10 ++++---
- src/deluge/gui/views/automation_view.cpp      | 16 +++++-------
  src/deluge/gui/views/instrument_clip_view.cpp | 13 ++++++++++
  src/deluge/model/instrument/cv_instrument.h   |  6 +++--
- 7 files changed, 53 insertions(+), 27 deletions(-)
+ 6 files changed, 47 insertions(+), 17 deletions(-)
 
 diff --git a/src/deluge/gui/menu_item/dx/param.cpp b/src/deluge/gui/menu_item/dx/param.cpp
 index e484f187b..5944ac96c 100644
@@ -109,10 +109,10 @@ index 81b64c59d..9c1d7c4f0 100644
  		}
  	}
 diff --git a/src/deluge/gui/ui/slicer.cpp b/src/deluge/gui/ui/slicer.cpp
-index 5599c3995..2d2faa35b 100644
+index 9261b26ad..923dbb277 100644
 --- a/src/deluge/gui/ui/slicer.cpp
 +++ b/src/deluge/gui/ui/slicer.cpp
-@@ -267,11 +267,13 @@ ActionResult Slicer::verticalEncoderAction(int32_t offset, bool inCardRoutine) {
+@@ -268,11 +268,13 @@ ActionResult Slicer::verticalEncoderAction(int32_t offset, bool inCardRoutine) {
  void Slicer::selectEncoderAction(int8_t offset) {
  	if (slicerMode == SLICER_MODE_REGION) {
  		numClips += offset;
@@ -130,39 +130,11 @@ index 5599c3995..2d2faa35b 100644
  		}
  	}
  	else { // SLICER_MODE_MANUAL
-diff --git a/src/deluge/gui/views/automation_view.cpp b/src/deluge/gui/views/automation_view.cpp
-index edd22f58d..2eb5d24de 100644
---- a/src/deluge/gui/views/automation_view.cpp
-+++ b/src/deluge/gui/views/automation_view.cpp
-@@ -2907,17 +2907,13 @@ int32_t AutomationView::getNextSelectedParamArrayPosition(int32_t offset, int32_
- 	if (onAutomationOverview()) {
- 		idx = 0;
- 	}
--	// if you are scrolling left and are at the beginning of the list, go to the end of the list
--	else if ((lastSelectedParamArrayPosition + offset) < 0) {
--		idx = numParams + offset;
--	}
--	// if you are scrolling right and are at the end of the list, go to the beginning of the list
--	else if ((lastSelectedParamArrayPosition + offset) > (numParams - 1)) {
--		idx = 0;
--	}
--	// otherwise scrolling left/right within the list
-+	// otherwise scroll around the list. Since the encoder overhaul (#4529) offset is the whole turn (and x5 with
-+	// SHIFT), so it can be longer than the list: numParams + offset went below 0 and read before the array
- 	else {
--		idx = lastSelectedParamArrayPosition + offset;
-+		idx = (lastSelectedParamArrayPosition + offset) % numParams;
-+		if (idx < 0) {
-+			idx += numParams;
-+		}
- 	}
- 	return idx;
- }
 diff --git a/src/deluge/gui/views/instrument_clip_view.cpp b/src/deluge/gui/views/instrument_clip_view.cpp
-index cdd9ddbb5..0b49269a7 100644
+index adaa0fece..5192fe770 100644
 --- a/src/deluge/gui/views/instrument_clip_view.cpp
 +++ b/src/deluge/gui/views/instrument_clip_view.cpp
-@@ -6452,6 +6452,19 @@ ActionResult InstrumentClipView::verticalEncoderAction(int32_t offset, bool inCa
+@@ -6468,6 +6468,19 @@ ActionResult InstrumentClipView::verticalEncoderAction(int32_t offset, bool inCa
  			if (!shouldIgnoreVerticalScrollKnobActionIfNotAlsoPressedForThisNotePress
  			    || (!isUIModeActive(UI_MODE_NOTES_PRESSED) && !isUIModeActive(UI_MODE_AUDITIONING))) {
  				bool draggingNoteRow = (isUIModeActive(UI_MODE_DRAGGING_KIT_NOTEROW));
@@ -183,7 +155,7 @@ index cdd9ddbb5..0b49269a7 100644
  			}
  		}
 diff --git a/src/deluge/model/instrument/cv_instrument.h b/src/deluge/model/instrument/cv_instrument.h
-index a58e4ff9f..0fd5efd34 100644
+index 3d52bcc0b..c6dbd9efc 100644
 --- a/src/deluge/model/instrument/cv_instrument.h
 +++ b/src/deluge/model/instrument/cv_instrument.h
 @@ -42,9 +42,11 @@ public:
@@ -200,3 +172,6 @@ index a58e4ff9f..0fd5efd34 100644
  		}
  		return newChannel;
  	}
+-- 
+2.43.0
+
