@@ -1,9 +1,9 @@
 # mastertune's features on v1.3
 
-mastertune 1.2.1's features, ported one step at a time onto the community firmware **v1.3.0** with our fixes. The base
-is the official release (tag `v1.3.0`, commit `156500e7c`: the same revision as the released file `deluge-c1_3_0.bin`,
-whose README names it), then `patches/` (the 36 fixes, `README.md`), then `features/` in the order of
-`features/series`. Each step is its own patch and its own build, so a fault found on the Deluge points to one step.
+mastertune 1.2.1's features, ported one step at a time onto the community firmware **v1.3** with our fixes. The base
+is the official release, since 26 December 2026 **v1.3.1** (tag `v1.3.1`, commit `19ac773c8`; steps 1 to 8 were made on
+v1.3.0, `156500e7c`), then `patches/` (the fixes, `README.md`), then `features/` in the order of `features/series`.
+Each step is its own patch and was its own build, so a fault found on the Deluge points to one step.
 
 `tools/setup_beta.sh` with `FEATURES=1` builds it: the tree `$WORK/beta-features` (local branch `beta-features`).
 `tests/features/run.sh <ELF> <tools prefix> <blockcount dir>` runs the features' tests; each fails on the build
@@ -418,3 +418,26 @@ louder than the LPF's own knob at 24, from the test song's free-running oscillat
 walk (synth, kit row, kit affect-entire, MIDI; 4,104 inputs) visits 260 items, FREEZE and its confirmation among
 them: no crash, freeze, hang, null write, wild access or error popup. Two runs of `FEATURES=1 tools/setup_beta.sh` (a
 fresh tree each time, in the same folder) give the same file, SHA-256 `d4d7c37d...`.
+
+## The same on v1.3.1 (s9)
+
+`deluge-1.3.1-mastertune-s9-96df8269.bin` (`README.md`): all eight feature patches apply to v1.3.1 with the 30 fixes
+without a conflict. v1.3.1's changes next to them, checked by reading: a held note sounded again is switched off first
+(`Arpeggiator::noteOn()`, the arp off only, so not the latch's path); the gold knobs' new acceleration (at most twice
+as fast) and their stop at a parameter's middle don't reach the DJ knobs, which set the song's LPF and HPF params
+themselves, so `DJ: OFF` has no such stop.
+
+- **Host tests and the eight emulator tests** (`tests/features/run.sh`'s): all pass. The tests that open a menu now go
+  through `Rig13.sound_editor_setup()`, as `SoundEditor::setup()` has a fourth argument since v1.3.1.
+- **The filters' levels**: the DJ filter's params bit for bit the same as by the LPF's and HPF's own knobs, and the
+  output as on v1.3.0 (s8): with the LPF open -19.05 dBFS on both, above 3 kHz -36.23 (s8 -36.24), with the LPF at
+  knob 24 -49.35 (s8 -49.38). v1.3.1 changes no file in `dsp/`, and none of our patches changes v1.3's filters.
+- **The fixes' tests** (`tests/repro/run.sh`) on it: 39 of 39 pass; on the unmodified v1.3.1 24 of them fail.
+- **The long replays** (`sm01_replay`, `seed152_replay`): pass.
+- **The menu walk** (synth, kit row, kit affect-entire, MIDI; 4,139 inputs, 261 items): no crash, freeze, hang, null write, wild
+  access or error popup.
+- **A fuzz round** as for the change to v1.3.0 (25-minute runs: deep seed 501 OLED, deep seed 511 7-segment, all seed
+  22001 OLED with 30 % MIDI input): 3,658 inputs and 9,300 MIDI messages, no problem, no wild access, no write through
+  null, no error popup.
+- Two runs of `FEATURES=1 tools/setup_beta.sh` (a fresh tree each time, in the same folder) give the same file,
+  SHA-256 `c780a131...`.

@@ -12,6 +12,11 @@ This branch, `nightly`, holds the work on the community firmware's daily build, 
 
 ## The stabilised build
 
+**Since 26 December 2026 the base is v1.3.1** (tag `19ac773c8`, 21 December 2026) with 30 fixes; six of the 36 are in
+v1.3.1 itself (`NIGHTLY.md` section 7). The build to use is the one with mastertune's features on it (s9, below); the
+fixes alone on v1.3.1 are built by `tools/setup_beta.sh` and not delivered as a file. What follows is the last file of
+the fixes alone, on v1.3.0.
+
 `deluge-1.3.0-fixes-4b7b21af.bin` (1,772,188 bytes, SHA-256
 `fee14728f95e1401a08b4c1fa92849f03f8a442af1a2f18b24d4b5f5aa6291ca`) is the community release v1.3.0 (tag `156500e7c`)
 with the 36 patches in `patches/` (in the order of `patches/series`), built as a beta (`RELEASE_TYPE=beta`, so its
@@ -56,24 +61,25 @@ with SHIFT held. Back up the card first, as for any beta.
 
 ## mastertune's features on it
 
-`deluge-1.3.0-mastertune-s8-26c0d1ab.bin` (1,830,456 bytes, SHA-256
-`d4d7c37d787c21fb3cea2a8067bc955f2c55706ef61154e127cbadf4a6e643d0`) is the stabilised build above plus all six steps
-of mastertune 1.2.1's features ported to v1.3 and two more for the arp: the arp extras (latch, ratchet notes with roll
-and ball, ratchet bounce, bounce length and velocity; `features/0001`), the CPU monitor (`features/0002`), master tune
-(A4 at 415.3 to 466.2 Hz for everything that sounds, CV and MIDI; recordings marked with their tuning;
-`features/0003`), Scan (a tuner, tempo meter and key finder on the audio input; `features/0004`), the DJ tool (a DJ
-filter on the song's gold knobs that drives v1.3's own LPF and HPF, sync to the tempo Scan hears, a nudge;
+`deluge-1.3.1-mastertune-s9-96df8269.bin` (1,833,512 bytes, SHA-256
+`c780a13100c8d060153fbfb291536d9bb67d7761bd8156956b230afd4318b7d2`) is the community release **v1.3.1** with our 30
+fixes, all six steps of mastertune 1.2.1's features ported to v1.3 and two more for the arp: the arp extras (latch,
+ratchet notes with roll and ball, ratchet bounce, bounce length and velocity; `features/0001`), the CPU monitor
+(`features/0002`), master tune (A4 at 415.3 to 466.2 Hz for everything that sounds, CV and MIDI; recordings marked with
+their tuning; `features/0003`), Scan (a tuner, tempo meter and key finder on the audio input; `features/0004`), the DJ
+tool (a DJ filter on the song's gold knobs that drives v1.3's own LPF and HPF, sync to the tempo Scan hears, a nudge;
 `features/0005`), USB audio (the Deluge's output as a USB audio input on the computer, the song's name for DelugeRec;
 `features/0006`), arp freeze (the community's open pull request 5208, ported: what the arp plays written into the
 clip as notes, the arp off, one undo; `features/0007`) and five more arp note orders (Converge, Diverge, Up & Down
-excl., Thumb, Pinky; `features/0008`). The filters and their levels are v1.3's. The Deluge shows it as
-`1.3.0-beta-26c0d1ab5`. What each step does and how it is tested: `FEATURES.md`. **Tested in the emulator only**, as
-the build under it; USB audio's enumeration and recording need the Deluge.
+excl., Thumb, Pinky; `features/0008`). The filters and their levels are v1.3's (v1.3.1 changed nothing in them, nor do
+our patches). The Deluge shows it as `1.3.1-beta-96df8269e`. What each step does and how it is tested: `FEATURES.md`.
+**Tested in the emulator only**; USB audio's enumeration and recording need the Deluge.
 
-- Built by `FEATURES=1 tools/setup_beta.sh` (the tree `/home/user/work/beta-features`, commit `26c0d1ab5`). Two
+- Built by `FEATURES=1 tools/setup_beta.sh` (the tree `/home/user/work/beta-features`, commit `96df8269e`). Two
   runs of it in that same folder (a fresh tree each time) give the same file; the folder's path is part of it (one
   source file name in a message), so a build elsewhere differs in those bytes.
-- Before: `deluge-1.3.0-mastertune-s6-b1a91c9b.bin` (steps 1 to 6, SHA-256 `c0a02c6b...`),
+- Before, on v1.3.0: `deluge-1.3.0-mastertune-s8-26c0d1ab.bin` (the same features, SHA-256 `d4d7c37d...`),
+  `deluge-1.3.0-mastertune-s6-b1a91c9b.bin` (steps 1 to 6, SHA-256 `c0a02c6b...`),
   `deluge-1.3.0-mastertune-s3-825332fc.bin` (steps 1 to 3, SHA-256 `dfb86b62...`),
   `deluge-1.3.0-mastertune-s2-72e19139.bin` (steps 1 and 2, SHA-256 `62340f99...`),
   `deluge-1.3.0-mastertune-s1-c2380b0a.bin` (step 1 alone, SHA-256 `d12eee68...`).
@@ -83,18 +89,18 @@ the build under it; USB audio's enumeration and recording need the Deluge.
 | `NIGHTLY.md` | Why the beta crashes, what its own documentation says, the emulator runs, our patches (section 7) |
 | `FEATURES.md` | mastertune 1.2.1's features ported to v1.3 one step at a time: the plan, each step, its tests |
 | `features/` | the features as patches after `patches/`, in the order of `features/series` |
-| `patches/` | The fixes on v1.3.0 (until 12 November 2026 on 62a516c2): 0001-0099 this session's, 0101 and up the helper session's; `patches/series` is the order (`git am`), new ones not listed go after it in name order |
+| `patches/` | The fixes on v1.3.1 (until 26 December 2026 on v1.3.0, until 12 November 2026 on 62a516c2): 0001-0099 this session's, 0101 and up the helper session's; `patches/series` is the order (`git am`), new ones not listed go after it in name order |
 | `tools/setup_beta.sh` | The patched beta from this repository alone: source, patches, toolchain v22, build, blockcount.so |
 | `tests/emu13.py`, `tests/rig13.py` | mastertune's emulator rig (`mastertune-1.2.1/tests/song`, `tests/stress/ui`) adapted to v1.3 |
 | `tests/fuzz_ui.py` | a random user on the real firmware in the emulator, for v1.3 or mastertune with the same inputs |
 | `tests/menu_walk_emu.py` | walks every menu of nine contexts (OLED or 7-segment, horizontal menus on or off) |
-| `tests/repro/` | one test per patch (failed on 62a516c2, passes with the patches; on v1.3.0 see `run.sh`); `run.sh` runs them all |
+| `tests/repro/` | one test per patch (failed on 62a516c2, passes with the patches; on v1.3.0 and v1.3.1 see `run.sh`); `run.sh` runs them all |
 | `tests/features/` | the features' tests (`run.sh` runs them): each fails without its feature and passes with it |
 | `reports/` | the helper session's write-ups of single findings |
 
 ## Setting it up in a new session
 
-`beta-1.3/tools/setup_beta.sh` does it all from this repository: the community source at the release `v1.3.0` (cloned
+`beta-1.3/tools/setup_beta.sh` does it all from this repository: the community source at the release `v1.3.1` (cloned
 read-only, pushing disabled), `beta-1.3/patches` applied on a local branch, the toolchain v22, a Release build and the
 emulator's `blockcount.so`. Then `beta-1.3/tests/repro/run.sh` runs the fixes' tests.
 
