@@ -441,3 +441,26 @@ themselves, so `DJ: OFF` has no such stop.
   null, no error popup.
 - Two runs of `FEATURES=1 tools/setup_beta.sh` (a fresh tree each time, in the same folder) give the same file,
   SHA-256 `c780a131...`.
+
+## s10: s9 with the note-off for all four envelopes
+
+`deluge-1.3.1-mastertune-s10-d9638297.bin` (`README.md`) is s9 plus patch 0027 (upstream's fix from after v1.3.1,
+`NIGHTLY.md` section 7); the eight feature patches are unchanged and apply without a conflict. A sound that uses
+envelope 3 or 4, or envelope 2 with its release at maximum, sounds different after a note's end than on s9 and v1.3.1:
+those envelopes now release.
+
+- **The fix** (`tests/repro/envelope_release_emu.py`, a note whose LPF envelope 3 opens): on s9 envelopes 3 and 4 stay
+  at their sustain level and the output falls by 5.3 dB in 0.6 s, as envelope 1 alone does; on s10 all four release and
+  the output falls by 58 dB, the LPF closed.
+- **The fixes' tests**: 40 of 40 pass, and the long replays (`sm01_replay`, `seed152_replay`).
+- **Host tests and the eight emulator tests** of the features: all pass. The DJ filter's params are bit for bit those of
+  the LPF's and HPF's own knobs, the levels as on s9 within the test song's own variation (LPF open -18.81 dBFS, above
+  3 kHz -36.22; s9 -19.05 and -36.23). 0027 changes no file in `dsp/`.
+- **The menu walk** (synth, kit row, kit affect-entire, MIDI; 4,139 inputs, 261 items): no crash, freeze, hang, null
+  write, wild access or error popup.
+- **A fuzz round** with new seeds (25-minute runs: deep seed 521 OLED, deep seed 531 7-segment, all seed 23001 OLED with
+  30 % MIDI input): 3,936 inputs and 5,001 MIDI messages, no problem, no wild access, no write through null, no error
+  popup.
+- Two runs of `FEATURES=1 tools/setup_beta.sh` (a fresh tree each time, in the same folder) give the same file, SHA-256
+  `ff8888f7...`.
+- Tested in the emulator only, not yet on a Deluge.

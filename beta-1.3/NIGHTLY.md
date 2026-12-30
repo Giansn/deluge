@@ -266,6 +266,10 @@ v1.3.0 series is in git history, commit d11b6b7).
 One change in the rig: `SoundEditor::setup()` has a fourth argument since v1.3.1 (what a kit's menu edits), so the
 feature tests open menus through `Rig13.sound_editor_setup()`, which knows both forms.
 
+**A fix from after v1.3.1 (30 December 2026).** Upstream's `release/1.3` has one commit since v1.3.1, `7403ae91` (29
+December, `ef60d30d` on `main`): the note-off now reaches all four envelopes. It is patch 0027 here, the code unchanged,
+so 31 patches on v1.3.1; it goes once the base is a release that has it. The base stays the tag v1.3.1.
+
 | Patch | Fault on 62a516c2 | Found by | Test |
 |---|---|---|---|
 | 0001 | SM01: undo leaves a recorded note outside the scale, SHIFT + SCALE freezes | fuzz seed 1 | `sm01_replay` (LONG=1) |
@@ -294,6 +298,7 @@ feature tests open menus through `Rig13.sound_editor_setup()`, which knows both 
 | 0024 | i008: undo or redo from an instrument Clip's note velocity editor into an audio Clip's automation view kept the note editor on, which took the AudioClip for an InstrumentClip (a grid pad inserted a note row into a foreign array); three more undefined reads of an audio Clip as an InstrumentClip in the same view | an audit of the automation view's InstrumentClip casts after 0023 | `automation_undo_audio` |
 | 0025 | E427: after a MIDI continue, clock ticks that arrived together (several at once, as Logic and the Deluge itself send them; with USB MIDI, the messages of one packet) made the external clock's tick time 0, and a parameter recorded meanwhile divided by it (-1 ticks to clear) | fuzz MIDI round 2, seed 1331 (7-segment), on the fifth delivered build | `midi_clock_record` |
 | 0026 | Crash: a song load in the performance view's editing mode left the editing flag on, so BACK in the performance view as the root UI closed it as the editing instance: `closeUI()` didn't find it above the root and called through the UI "below" it, read from before the UI array | fuzz MIDI round 4, seed 381 (OLED), on the sixth delivered build | `performance_editing_load` |
+| 0027 | A note's end reached envelopes 1 and 2 only: 3 and 4 stayed at their sustain level while the note released (a filter they open stayed open), and so did 2 with its release at maximum | upstream (`7403ae91`, after v1.3.1) | `envelope_release` |
 | 0101 | E411: audition pad + SAVE opened the kit-row save for a non-kit row | fuzz seed 1011 | `savekitrow` |
 | 0102 | E411: a clip made CV kept its synth parameter in the automation view | fuzz seed 101 | `automation_type` |
 | 0103 | Null writes: the MOD buttons in a CV clip wrote through a null `getModKnobMode()` (the fuzzer's "null writes") | write hook on the null page | `modknob_cv` |
